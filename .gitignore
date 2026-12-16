@@ -13,3 +13,6 @@ Thumbs.db
 memory/visual-references/*
 !memory/visual-references/senior-trust-gemini-draft.jpg
 !memory/visual-references/model-not-grader-gemini-draft.png
+
+# outside-run records and other local-only files (infra, 2026-12-16)
+/local/
