@@ -74,8 +74,10 @@ Articles cross-post to LinkedIn, where the title, opening sentence, and a commen
 | Artifact-form (avoid) | Argument-form (use) |
 |-----------------------|---------------------|
 | Notes on a side project | GDPR compliance is a location problem |
-| What I learned from N projects | The work is splitting. Most teams haven't noticed |
+| What I learned from N projects | The work is splitting. The conversations haven't caught up |
 | A small chatbot | Most "GDPR-compliant" products aren't |
+
+**Title modesty check.** In a two-sentence title, read the second sentence as someone on the team it describes. Criticise the discourse, the conventions or the public conversation; do not criticise "teams", "people" or "engineers", which implicates the reader. "Most teams haven't noticed" was changed for this reason before the LinkedIn post went out.
 
 ---
 
@@ -114,6 +116,14 @@ These show up reliably when drafts drift toward institutional or academic framin
 | Framework labels: "P1 Validation Primacy," "Three-Layer Competency Architecture" | PhD-defence flavour | Use the underlying idea without the capitalised label |
 | **Em-dashes (—)** | Personal voice preference: dislike. Also a known LLM tic; graders and discerning readers spot them | Avoid. Use a colon for list-introduction (`output: the code, the schematic`), a comma or period for pauses, or restructure the sentence. Hyphens (`-`) and en-dashes (`–`) for ranges are fine. **Scope:** the em-dash rule applies to *prose* committed to this repo (articles, glossary entries, draft notes, internal docs, commit messages), not only voice-channel output. The rule is about the repo's prose style. **Non-prose contexts are exempt:** UI labels, project-card titles, navigation separators, and similar short-form headings can use em-dashes if the established pattern does. Canonical example: the project-card titles in `src/pages/index.astro` follow `Name — Tagline`. |
 
+### Figures
+
+Check every figure (sketch, infographic, social image, hero) for the tells of the management-book formula: BEFORE/AFTER framing, a caption that works as a tagline, asymmetry as the whole argument, atmospheric polish such as gradients. Default to the sketch register or a Tufte-style typographic citation. If unsure, leave the figure out.
+
+### Virtue words
+
+Words like humility, judgment, integrity and care are fine when the text gives the mechanism underneath. Check the treatment (does it explain how, take a stance, name the failure mode?), not the vocabulary. To sharpen a passage, add mechanism under the word; do not swap it for a clinical one.
+
 ---
 
 ## 7. Evidence and citation
@@ -142,6 +152,10 @@ Map confidence tier to article language:
 | SPECULATIVE | Plausible, unverified | "warrants investigation", "remains unclear" |
 
 If a number cannot survive Step 6 (read the relevant section of the primary source and confirm it says what you claim it says), the article either drops the claim or downshifts the language to match the actual confidence tier. Citation drift is silent: the failure mode is to leave the language at ESTABLISHED ("demonstrates X") when the source only supports SUPPORTED ("found X in this sample").
+
+### Named concepts and attributions
+
+Check a named effect, a scholarly concept or a phrase attributed to an author ("what X calls Y") against the primary source, or at least an independent reference, before the draft leans on it. These come easily in fluent drafting and can be invented: "Dunning-Kruger mirror" was credited to David Robson in a draft, and a check found it is not a recognised term. If it cannot be checked in the session, rest the argument on the broader thesis and keep the name as one example at most.
 
 ### Cross-model review pass
 

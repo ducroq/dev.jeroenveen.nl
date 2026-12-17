@@ -51,6 +51,8 @@ Lifecycle: **open** → dormant → revisit (with evidence) → resolved (close 
 
 **Review by:** 2026-09-10 — backstop one week after the trigger.
 
+**Status:** open (half-resolved 2026-08-29: the comment threshold was cleared, 17 against 8; waits for the comment authors to be classified by hand)
+
 **Consequence if the Position holds:** the provenance-scheme article, which is aimed at the *other* audience, should not assume this feed will carry it; and DSP-native material is worth continuing here rather than treating the site as a one-off announcement.
 
 ### [2026-06-08] Louder / conversational register breaks the V&V arc's narrow-distribution cluster

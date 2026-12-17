@@ -1,13 +1,22 @@
 # Memory
 
-<!-- Loaded every session. Keep this lean.
-     Use this as an index — deep knowledge goes in topic files.
+Last audit: never
 
-     END-OF-SESSION CURATION:
-     1. Review gotcha-log for recurring patterns — promote them here or to topic files
-     2. Check if any entries below are stale — retire them
-     3. Update "Current State" to reflect what shipped or changed
-     Monthly: audit everything. Prune as much as you add. -->
+<!-- NOT loaded automatically. The "Picking up where the last session left off" row
+     in CLAUDE.md is what brings this file into a session; keep that row.
+     Claude Code auto-loads a different MEMORY.md, the user-level one under
+     ~/.claude/projects/. That one does not travel between machines, so lessons go
+     in this repo, never there.
+
+     Keep it lean: it is read in full. Deep knowledge goes in topic files.
+     At session end /curate promotes gotchas, retires stale entries and updates
+     Current State. Prune as much as you add. -->
+
+## Next session
+
+- Two hypotheses are past their Review by date in `memory/hypothesis-log.md`: 2026-06-22 (dormant, waits for a LinkedIn export only the owner can pull) and 2026-09-10 (half-resolved, waits for the comment authors to be classified by hand).
+- `/audit-context` has not been run on this repo yet.
+- `drafts/adaptive-curate.md` uses the supposed Netlify migration as its anchor example. The site is on GitHub Pages, so that example is false: replace it before the draft goes further. Three other drafts say "ship via Netlify".
 
 ## Topic Files
 
@@ -19,7 +28,7 @@
 
 ## Current State
 
-- Site live at https://dev.jeroenveen.nl — **hosted on Netlify** (auto-deploys on push to `main`). `.github/workflows/deploy.yml` is orphaned from the prior GitHub Pages setup; kept but inactive.
+- Site live at https://dev.jeroenveen.nl, **hosted on GitHub Pages**, deployed by `.github/workflows/deploy.yml` on push to `main`. Until 2026-12-17 this file and `CLAUDE.md` said Netlify and called the workflow orphaned; the live server header, DNS and workflow runs say otherwise. <!-- verify: curl -sI -m 10 https://dev.jeroenveen.nl | grep -i "^server: GitHub.com" -->
 - **9 projects** defined in the `projects` array, **first 4 publicly visible** via `VISIBLE_PROJECT_COUNT = 4` in `src/pages/index.astro` (drip-feed stance, 2026-04-21; count was 2 until at least 2026-08-26, and this row said so until 2026-08-27). Bump the constant to re-expose more. Order as of 2026-10-09: **DSP Workshop, Augur, ese-bot, ovr.news** (ovr.news exposed 2026-10-09, card corrected the same day); `agent-ready-papers` was demoted out of view on 2026-08-27 to make room and remains in the array. <!-- verify: sh scripts/verify-state.sh projects visible_projects -->
 - **Hero section commented out** (JSX `{/* ... */}` wrapper). Source intact for restore.
 - **New /writing section** (2026-04-21): index at `src/pages/writing/index.astro`, per-article pages, shared metadata in `src/data/writing.ts`. First article: "A small GDPR-safe chatbot" at `/writing/ese-bot-eu-sovereign-rag/`.
@@ -39,11 +48,10 @@
 - **DSP launch reception measured 2026-08-29** (2 days old, analytics export; full block in `memory/external-comments.md`). **90,201 impressions, 65,264 reached, 516 saves, 472 reactions, 29 reposts, 17 comments, 729 click-throughs, 400 followers gained.** 10.6x the previous outlier and 54-144x the V&V cross-post cluster. **The finding that should change decisions: saves exceeded reactions**, against 0-1 saves on every prior post. A durable artifact distributes by being *kept*; an argument distributes by being *agreed with*, and the V&V arc has been optimising the second signal on an audience that produced it once. Comments cleared the hypothesis threshold in absolute terms (17 vs a forecast of 8) and failed it per impression at 1.9 per 10k, the thinnest yield in the log -- reach was won by the artifact, not the prompt. The `memory/hypothesis-log.md` [2026-08-27] bet is **half-resolved**: thresholds cleared, but its reasoning (former students drawn out) is unsupported by the demographics and needs the comment authors classified by hand, which the export cannot do.
 - **Institutional attribution now differs by repo, deliberately (owner decision 2026-08-29).** `dsp-workshop` names no institution anywhere reader-facing -- five references removed and `tests/verify_state.sh check_no_affiliation` enforces it -- so the affiliation stays negotiable rather than given away after a 65k-reach launch. Rationale in `dsp-workshop/memory/feedback_institutional_attribution.md`. **This site is the opposite and stays that way**: the homepage hero credential and bio name the employer as career history, which is load-bearing credibility for the reader `docs/writing-guide.md` Section 2 describes. **The inconsistency is intentional -- withholding a product credit is not the same act as deleting a CV.** Do not reconcile them.
 - **Do not quote dsp-workshop's build-provenance tiers in external copy.** They describe what a given *page* carries as on-page evidence, not what has been built and measured over a career, and they read as the latter outside the repo. An early launch draft led with "zero have been built and measured on a bench", which was false about Jeroen. Detail in `memory/external-comments.md` under the 2026-08-27 publish entry.
-- **vmodel.eu article in progress, blocked on evidence (2026-08-29).** Outline at `drafts/few-findings-is-not-a-good-sign.md`, verification record at `docs/verification/few-findings-is-not-a-good-sign.md`. Thesis: an LLM reviewer's finding count is not a quality signal, because a thin document gives the model less to criticise and produces the same output as a good one. Supporting numbers **verified against primary** (`vmodel.eu/calibration/results/incose_calibration.json`, n=186 confirmed): subjective-term detector 18/11/6/0/0% across scores 1-5, monotone; EARS conforming share 7.6% -> 26.9%; post-tuning findings **0.67 per report**, not the "~1" the intermediate claims. One claim **must not be used as written** -- "vague terms 52% vs 22%" omits score 5 rising back to 40%, which is selective-endpoint reporting in an article arguing against exactly that. **The spine is untraced**: the +/-1 adjustment failure lives in `held_out_pipeline.json`, which exists only on gpu-server, outside version control, from a 3-hour batch job. Get it into the repo whether or not the article ships.
+- **vmodel.eu article in progress, blocked on evidence (2026-08-29).** Outline at `drafts/few-findings-is-not-a-good-sign.md`, verification record at `docs/verification/few-findings-is-not-a-good-sign.md`. Thesis: an LLM reviewer's finding count is not a quality signal, because a thin document gives the model less to criticise and produces the same output as a good one. Supporting numbers **verified against primary** (`vmodel.eu/calibration/results/incose_calibration.json`, n=186 confirmed): subjective-term detector 18/11/6/0/0% across scores 1-5, monotone; EARS conforming share 7.6% -> 26.9%; post-tuning findings **0.67 per report**, not the "~1" the intermediate claims. One claim **must not be used as written** -- "vague terms 52% vs 22%" omits score 5 rising back to 40%, which is selective-endpoint reporting in an article arguing against exactly that. **The spine is untraced**: the +/-1 adjustment failure lives in `held_out_pipeline.json` <!-- placeholder -->, which exists only on gpu-server, outside version control, from a 3-hour batch job. Get it into the repo whether or not the article ships.
 - Three review agents in `.claude/agents/` (copy, design, SEO).
-- **State claims in this file carry `<!-- verify: -->` annotations as of 2026-08-27**, run by `scripts/verify-state.sh` (ported from `dsp-workshop/tests/verify_state.sh`). Before that this repo had none, which is how the project-count row above stayed wrong with nothing able to catch it. Run `sh scripts/verify-state.sh` to check them all. <!-- verify: sh scripts/verify-state.sh dead_refs gotcha_entries -->
+- **State claims in this file carry `<!-- verify: -->` annotations as of 2026-08-27**, run by `scripts/verify-state.sh` (ported from the dsp-workshop repo, `dsp-workshop/tests/verify_state.sh`). Before that this repo had none, which is how the project-count row above stayed wrong with nothing able to catch it. Run `sh scripts/verify-state.sh` to check them, except the hosting line, which has its own `curl` check. <!-- verify: sh scripts/verify-state.sh dead_refs gotcha_entries -->
 - No test suite — static site, build success is the gate. <!-- verify: sh scripts/verify-state.sh build -->
-- **Open issues**: #2 (case study pages) — arguably served by the new /writing section; consider closing or reframing.
 
 ## Recently Promoted
 
@@ -55,7 +63,7 @@
 
 ## Key File Paths
 
-<!-- Supplement the project file's list with paths discovered during work -->
+<!-- Details that the Architecture tree in CLAUDE.md does not carry -->
 
 - `docs/writing-guide.md`: project-local writing guide — read before drafting any article
 - `src/pages/index.astro`: `projects` array (9 cards), `VISIBLE_PROJECT_COUNT` constant, hero block (currently JSX-commented), Writing section importing from `src/data/writing.ts`
@@ -67,7 +75,7 @@
 - `astro.config.mjs`: site URL + @astrojs/sitemap integration
 - `public/robots.txt`, `public/site.webmanifest`: crawl rules and PWA manifest
 - `public/screenshots/`: project + article screenshots (PNG, 2x retina)
-- `.github/workflows/deploy.yml`: **orphaned** GitHub Pages workflow from pre-Netlify era — kept but inactive
+- `.github/workflows/deploy.yml`: the live deploy (GitHub Pages)
 
 ## Active Decisions
 
@@ -78,4 +86,17 @@
 - Per-card accent colors via CSS custom property `--card-accent` set inline
 - **Drip-feed publishing** (2026-04-21): expose projects one at a time via `VISIBLE_PROJECT_COUNT`; each LinkedIn drop points to one piece at a time
 - **Writing as `.astro` pages, not content collections** (2026-04-21): upgrade to Astro content collections when the article count exceeds ~3
-- **Hosting: Netlify, not GitHub Pages** (migration pre-dates this session). The GitHub Actions workflow file is retained but inactive
+- **Hosting: GitHub Pages** through the Actions workflow
+
+## Framework decisions (agent-ready-projects)
+
+Reviewed v1.10.1 to v1.57.0 on 2026-12-17. Declined, with the reason, so the next drift check does not re-derive it:
+
+- **Work-item files** (v1.11.0): `drafts/<slug>.md` and Current State above already track multi-session work.
+- **Verification hooks** (v1.14.0): `scripts/verify-state.sh` and the build are the only checks here; a build after every edit was judged not worth it.
+- **Mechanized table in the gotcha log** (v1.41.0): nothing to put in it yet. Add it with the first review finding that becomes a check.
+- **Cheaper HIGH review tier** (v1.45.1): upstream says its evidence does not support switching.
+
+`CLAUDE.md` has no Key Paths section on purpose (removed 2026-12-17): the Architecture tree and the first table cover it.
+
+`/release` does not apply: there are no versions, and a push to `main` deploys.
