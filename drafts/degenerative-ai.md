@@ -54,7 +54,7 @@ Two ways this piece overstretches, both avoidable:
 ## Open questions before drafting
 
 - Pillar or scope-tight? One manifesto that names the whole counter-position and admits the two unwritten wings, or a tighter verification-only essay with "degenerative AI" introduced as the umbrella it belongs to? The tight version is safer and travels; the pillar version is the one that actually plants the flag.
-- Which two or three instances make it land for this reader? The `two-reviews-missed-what-reproduction-caught` case (assessment mode found zero errors, reproduction mode found three) is concrete and travels. `who-runs-the-drc` (the check that runs in a build system independent of the agent) is the sharpest independence example.
+- Which two or three instances make it land for this reader? The case in `ai-review-is-plausibility-review` (published) (assessment mode found zero errors, reproduction mode found three) is concrete and travels. `who-runs-the-drc` (the check that runs in a build system independent of the agent) is the sharpest independence example.
 - Does the manifesto fuse `ai-math` (argument) with `if-it-has-claims` (generality), or does elevating one of those two to the pillar and citing the other read cleaner? Fusing risks a piece that does two jobs.
 - Sequencing against the existing arc: this piece names the frame the WHY-arc posts were circling, so it probably ships *after* enough instances exist to point at, not cold.
 

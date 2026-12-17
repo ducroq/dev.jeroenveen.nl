@@ -10,12 +10,11 @@ Last audit: 2026-12-17 (defects)
 
 ## Next session
 
-On "continue": ask the owner for 1 and 2.
+On "continue": ask whether the owner has read `drafts/grounding-is-not-ground-truth.md`, the next article (candidate for V&V arc post 3). After the read: steps 4 to 12 of `docs/workflows/adding-an-article.md`. Open before publishing: the owner confirms claim 4 in its verification record, and the vendor pages are read again.
 
-1. **Owner decides: the site's direction.** ovr.news is live, which triggered the 2026-05-18 bet in `memory/hypothesis-log.md`. Does this site move to leading with the AE method?
-2. **Owner picks the next article.**
-   - Post 3 of the V&V arc, a methods piece: `drafts/two-reviews-missed-what-reproduction-caught.md` or `drafts/cross-model-review.md`. Both are complete first drafts awaiting review.
-   - Separate from the arc: `drafts/claim-verification-is-now-a-product.md`, awaiting a cold re-read. Open item: the survey's fieldwork dates.
+Parked, both need work first:
+- `drafts/cross-model-review.md`: rests on one review of one article. Needs a milder title and claims: jurors from different vendors share errors too (EXP-207 in llm-distillery). The planned test (EXP-001 in agent-ready-papers) never ran.
+- `drafts/claim-verification-is-now-a-product.md`: dated. Fieldwork was August to September 2025. LeapSpace now lists a Writing Coach, which touches its main contrast: check what it does. Name the writing-side tools that exist, and give the 39% unreliable beside the 22%.
 
 Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares against labels that turned out to be rule-generated, not human (vmodel.eu issue #162). It needs teacher grades; re-running the measurement (E5) will not settle it.
 

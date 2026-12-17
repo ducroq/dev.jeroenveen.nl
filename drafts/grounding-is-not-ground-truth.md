@@ -1,81 +1,62 @@
 # Grounding is not ground truth.
 
-*Working subtitle:* RAG anchors a model to retrieved sources at inference time. That mitigates hallucination. It does not validate the output, because the validator and the generator end up reading from the same chain. "Grounded model" in product copy collapses two things that need to stay separate.
+> **Status:** Full first draft, 2026-12-17. Awaiting the author's read, then an overnight cold re-read.
+> **Arc:** candidate for post 3 of the V&V arc, a methods piece from own work.
+> **Verification:** `docs/verification/grounding-is-not-ground-truth.md`.
+> **Privacy:** the owner approved the Earth Charter case on 2026-12-17. The project stays unnamed: only "a project of mine".
 
-*Working slug:* `grounding-is-not-ground-truth` (alternatives below)
-
-*Drafted: 2026-05-29. Status: stub / parking. Glossary entry shipped; article angle not yet attempted.*
-
----
-
-## Title candidates (pick at review time)
-
-- **Grounding is not ground truth.** (declarative, working pick; mirrors the Validation entry's positioning)
-- *RAG is not validation.* (sharper, technique-named; risks reading as a one-liner)
-- *The grounded-model fallacy.* (most contrarian; depends on the foil section landing)
-- *Two senses of "grounded" your stack is conflating.* (longer, audience-flagging)
+*Subtitle:* A quotation can be real and correctly cited, and still not say what you use it for.
 
 ---
 
-## Thesis
+The quotation was real. It stood in the source word for word, in the paragraph we had cited, and a script had confirmed both. It still did not say what we were using it for.
 
-A model "grounded" via RAG is anchored to retrieved sources at inference time. That is a hallucination-mitigation technique. It is not validation.
+In a project of mine, AI models help write a set of rules, and each rule has to rest on a passage in a public text. One of those texts is the Earth Charter. A rule about serious damage to nature cited principle 5f: "cause no serious environmental damage". It is hard to think of a better fit.
 
-Validation requires an evidence source independent of the generation chain (per the **Validation** entry in `docs/glossary.md`). The retrieval corpus is part of the generation chain. When the validator checks the model's output against the same corpus the model retrieved from, validation has collapsed into self-consistency: the output is "grounded" in the source the validator is also using as ground truth.
+This is the whole of 5f:
 
-The vocabulary is doing real damage. Product copy uses "grounded model" as if the term were synonymous with "trustworthy" or "validated." It is not. Grounding addresses one specific failure mode (fabrication of facts not in any source) and leaves the harder failure modes intact: wrong facts present in the source, right facts misapplied to the engineer's context, the chain of retrieval itself contaminated.
+> Manage the extraction and use of non-renewable resources such as minerals and fossil fuels in ways that minimize depletion and cause no serious environmental damage.
 
-There is also a deeper layer (Lakoff and Johnson; the symbol-grounding problem from cognitive science). Even past the retrieval question, an LLM has the linguistic residue of human experiences without the experiences themselves. It has read millions of descriptions of borders shifting and never watched one shift. That is not solvable by adding more documents to the retrieval index.
+The sentence is about resources that run out. The five words we had lifted are a condition on how those are extracted and used. Cut loose, they read as a general rule about harm to nature. The Charter wrote the words, and we supplied the scope.
 
-So "grounded model" inherits two ambiguities: grounded-in-sources (technical, partially addressed by RAG) and grounded-in-the-world (deeper, not addressed). Conflating them is how vendor copy claims a solved problem the field has not solved.
+The script had the whole paragraph open. For every quotation it goes to the place named in the citation and looks for those words, in that order. An invented quotation fails, and so does a real one with the wrong paragraph number. It has no way to ask what the words mean where they stand, and it was never meant to. It took a reader who went through the whole sentence to see the problem.
 
----
+In June I wrote here that <a href="/writing/ai-review-is-plausibility-review/">AI review is plausibility review</a>, and that the way out for citations is to make the AI verify that the source exists and "explicitly matches the text". This quotation would have passed that advice. The source existed and the text matched. I would now add a step: read the passage in full, and ask whether it says what the claim says.
 
-## Why now
+The same gap sits behind the word "grounded". It usually means that a system retrieves documents and writes its answer from them, and sometimes that a second step compares the answer with those documents. Both are worth having. A model that has to point at a passage has less room to make things up.
 
-Specifics to confirm before drafting. Grounded generation has become the default vendor pitch for enterprise AI offerings. Multiple major vendors lean on "grounded in your data" framings. The site's audience has heard it enough times to be suspicious; the article would need to name what is actually being claimed versus what the engineering achieves.
+The comparison in those products is a different test from my script's. Google's <a href="https://cloud.google.com/generative-ai-app-builder/docs/check-grounding">check grounding API</a> takes an answer and a set of reference texts, and counts a claim as grounded only if it is "wholly entailed" by them. That is a question about meaning, and with the full sentence of 5f in front of it, such a check might well have objected. I have not run one on this case.
 
-Risk: the piece can read as semantic policing if the engineering observation is not concrete enough. The bar is to show a specific failure mode that the "grounded" claim invites.
+What I notice is how the result gets described. The same page says the score serves "to indicate the overall accuracy of the response", and it calls the reference texts you supply "facts". Amazon's <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html">version</a> "checks if the model response is factually accurate based on the source and is grounded in the source". Read quickly, both promise accuracy. Read in full, both promise agreement with whatever was put in.
 
----
+So one word covers separate questions. Does the passage exist? Does it support the claim, read in full? Is the passage itself right? My script answered the first. An entailment check works on the second. For the third, take a datasheet that has been superseded: an answer drawn from the old revision can be perfectly grounded and wrong for the part on your bench. Other documents in the collection may expose the conflict. If they don't, nothing in the comparison will.
 
-## Working structure
+My case never got past the second question, and people were getting that one wrong long before AI did. Scott Mogull's 2017 <a href="https://doi.org/10.1371/journal.pone.0184727">review of quotation accuracy</a> in medical journals estimated that 14.5% of cited statements, about one in seven, did not match their source. Most of those were major errors, where the source failed to support the statement, had nothing to do with it, or contradicted it. Search engines that cite have the problem too. When Nelson Liu and colleagues had people <a href="https://arxiv.org/abs/2304.09848">check four of them</a> in 2023, about three quarters of the citations supported their sentence. Those were early products and I would not carry the number over to today's.
 
-1. **Opening.** Specific moment: a "grounded" system gives a confidently wrong answer where the source was correct but the retrieval-and-stitching went sideways. Need a real example before drafting; placeholder for now.
-2. **The technique.** What RAG actually does. One paragraph; no schematics.
-3. **The conflation.** "Grounded" in vendor copy means several things. Pull apart the retrieval sense from the validation sense from the understanding sense.
-4. **The validation gap.** Once the validator and the generator share the same retrieval pool, validation has collapsed into self-consistency. Tie to **Ground truth** entry's independence requirement.
-5. **The deeper miss.** Lakoff/Johnson layer. Even with retrieval working perfectly, the model is grounded in linguistic residue, not in the world the residue describes.
-6. **Close.** Practical implication: when an offering says "grounded," ask what the validator checks against and whether it sits on the same chain.
+There is a further risk, which my script happened to avoid. It went back to the source. A check that is handed only the retrieved passages sees what the retrieval step picked, so if the sentence that changes the meaning was left behind, nothing tells the check that it is gone.
 
----
+This is why I keep the older term next to the newer one. Ground truth is evidence that does not depend on the thing being tested: a measurement, or a calculation redone from its inputs. Grounding ties an answer to a text. Whether the text bears the answer out, and whether the text is right, are still open at that point.
 
-## Foils to engage (find specifics before drafting)
+The first of those can be a small piece of work. Show the complete sentence next to every quotation, with the sentences around it, and have a reader, human or model, who did not pick the passage say whether it supports the claim. For 5f that takes less than a minute. Whether the source is right takes longer, and for that you have to leave the documents.
 
-- **FOUND 2026-06-12: Elsevier LeapSpace** ("research-grade AI"; Trust Cards judge claim-source alignment from inside the generation chain). Filed in `memory/external-references.md`. Note: `drafts/claim-verification-is-now-a-product.md` already uses one paragraph of the chain critique against this foil; if that piece ships first, this draft should go deeper (the Lakoff/Johnson layer) rather than repeat it.
-- Vendor "grounded in your enterprise data" framings (Anthropic Workspace, OpenAI enterprise, Google Vertex). Need at least one concrete piece of marketing copy to argue against.
-- The "15 Agent Patterns" foil (`memory/external-references.md`): same family of confusion. Evaluator-Optimizer presumes validator independence and almost never has it.
-- Anything published claiming RAG "solves" or "eliminates" hallucination.
+When your system reports that an answer is grounded, what did it compare with what?
 
 ---
 
-## Connecting tissue (already in the repo)
+## Sources block (for the `.astro` version)
 
-- Glossary: **Grounding** (just added; five senses), **Ground truth** (independence requirement), **Validation** (the activity grounding does not perform), **Evaluator-Optimizer** (closest pattern-library foil), **HITL** (where humans actually sit in the loop).
-- Agent-ready-papers: `docs/framework-summary.md` Terminology Note disambiguates GROUNDED (PROVOCATION tier) from grounding (technique). The article on this side can stay clean of the PROVOCATION layer; cite the framework only if a reader asks where the terminological work lives.
+- Amazon Web Services. *Use contextual grounding check to filter hallucinations in responses.* Amazon Bedrock User Guide. https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+- Earth Charter International. *The Earth Charter*, principle 5f. https://earthcharter.org/read-the-earth-charter/ecological-integrity/
+- Google Cloud. *Check grounding with RAG.* https://cloud.google.com/generative-ai-app-builder/docs/check-grounding
+- Liu, N. F., Zhang, T., & Liang, P. (2023). *Evaluating Verifiability in Generative Search Engines.* https://arxiv.org/abs/2304.09848
+- Mogull, S. A. (2017). *Accuracy of cited "facts" in medical research articles.* PLOS ONE, 12(9), e0184727. https://doi.org/10.1371/journal.pone.0184727
 
----
+## Notes for the author's read
 
-## What would make it real
-
-- One concrete failure-mode example, ideally from a project that's mine to talk about.
-- One piece of vendor copy to argue against by name (per writing-guide section 7: weave, do not display).
-- A check that the argument is not just a restatement of the Validation entry. The marginal contribution is the *vocabulary* observation: the field is using "grounded" to claim a problem solved that isn't.
-
----
-
-## What could go wrong
-
-- Reads as definitional rather than argumentative. Mitigate by anchoring on a concrete failure case in the opening.
-- Reads as vendor-bashing. Mitigate by including all major vendors in the foil set and being specific about what the engineering does and does not achieve.
-- Reads as the Validation post in a costume. Mitigate by making the Lakoff/Johnson layer load-bearing rather than ornamental.
+- **Title:** it has the same shape as "Agreement is not verification." A different option: *The quotation was real. The meaning was not.*
+- **Left out on purpose:** the Lakoff and Johnson layer from the stub. The glossary entry **Grounding** has it, and it needs its own piece.
+- **LeapSpace is not mentioned**, so `claim-verification-is-now-a-product.md` keeps its foil.
+- **It corrects the June article.** The new step (read the passage in full) is added to advice you gave there. Check that you agree with the wording.
+- **Related paper:** this is one worked case of a point in your unfinished paper *The Verification Gap* (a claim can outrun correctly cited sources). The article does not mention or link it.
+- **No figure.** Cover: the default title card.
+- **Before publishing:** recheck the vendor pages, because their wording changes.

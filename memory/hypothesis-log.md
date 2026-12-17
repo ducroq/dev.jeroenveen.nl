@@ -52,7 +52,7 @@ Lifecycle: **open** → dormant → revisit (with evidence) → resolved (close 
 **Review by:** 2027-05-18 — long-horizon backstop.
 
 **Domain:** Site strategy, AE positioning, inversion plan
-**Status:** TRIGGERED (2026-12-17): ovr.news is public since its launch on 2026-11-24, which is Revisit trigger 2. The checks of 2026-08-18 and 2026-11-18 were missed. Not fired: the AE site has 4 pattern pages, against 5 needed. Trigger 3 was not checked. Owner decides: does the ovr.news launch count as the inversion trigger, and if so, does this site move to AE-method-leading? The plan file it cites is lost, so the position above is all there is.
+**Status:** TRIGGERED (2026-12-17): ovr.news is public since its launch on 2026-11-24, which is Revisit trigger 2. The checks of 2026-08-18 and 2026-11-18 were missed. Not fired: the AE site has 4 pattern pages, against 5 needed. Trigger 3 was not checked. Owner, 2026-12-17: not yet, projects stay first. Next check 2027-02-18. The plan file it cites is lost, so the position above is all there is.
 
 ---
 
