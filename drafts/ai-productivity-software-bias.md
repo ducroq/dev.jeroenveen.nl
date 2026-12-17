@@ -126,5 +126,5 @@ Figure needs regeneration. The current `public/diagrams/ai-productivity-software
 6. Generate cover image: edit headline and slug in `scripts/gen-social-image.py`, run, lands at `public/social/ai-productivity-software-bias.png`.
 7. Embed `public/diagrams/ai-productivity-software-bias.svg` (already generated).
 8. Add inline source links + Sources block at the bottom of the article (style decision logged 2026-05-10).
-9. Run `npm run dev`, read cold, ship via Netlify.
+9. Run `npm run dev`, read cold, push to `main` (GitHub Pages deploys).
 10. Cross-post to LinkedIn (Pulse + short feed post + log in `memory/external-comments.md` per CLAUDE.md's three-surface default).

@@ -37,7 +37,7 @@ The first time I built an agent memory system, I worried about how to capture le
 ## Anchor evidence
 
 - **The `/curate` skill** in `agent-ready-projects` (templates/curate.md). Specifically Step 0, the freshness check: dead references, stale memory dates, ground-truth drift, unverified state claims with verify-comment commands, lingering gotchas, hypothesis log surface.
-- **One concrete project moment**: dev.jeroenveen.nl's MEMORY.md was carrying entries from the GitHub Pages era after the project migrated to Netlify. Curate's freshness check flagged the dead `.github/workflows/deploy.yml` references. Without curation those would still be in the agent's context, confidently misleading every session.
+- **One concrete project moment** (corrected 2026-12-17): `CLAUDE.md` and `MEMORY.md` here said the site had moved to Netlify and called `.github/workflows/deploy.yml` dead. It never had: GitHub Pages serves the site and that file deploys it. Curation had kept the false claim tidy instead of catching it, and a reviewer that checked the live server header did. The earlier version of this point cited the migration as a success for curation, so the argument needs rethinking: a freshness check without a measurement preserves errors.
 - **Counterexample**: a memory system without retirement. Examples are easy to find: the agent that cites a file path that no longer exists, the entry that says "shipped" for something that was reverted, the gotcha that has been fixed but is still warned against.
 
 ## Key claims to develop

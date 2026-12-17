@@ -33,7 +33,7 @@ Every path here sits in the HIGH row above.
 ## Test baseline
 
 ```bash
-sh scripts/verify-state.sh    # 2026-12-17: 8 checks, 8 passed, including a clean astro build
+sh scripts/verify-state.sh    # expect exit 0; it includes a clean astro build
 ```
 
 There is no test suite. `CANNOT VERIFY` (exit 2) on the build means `node_modules` is missing: run `npm install`.

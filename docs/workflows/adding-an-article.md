@@ -36,7 +36,7 @@ Draft both LinkedIn pieces in `drafts/<slug>-linkedin.md` before publishing. Aft
 1. Log the publish in `memory/external-comments.md` with all three URLs and a 5–7 day check-in note (which surface out-reached, what landed, what to feed into the next post).
 2. Move the draft from `drafts/<slug>-linkedin.md` to `memory/posted-linkedin/<slug>.md` and update its status header from "Ready to publish" (or similar) to "Published YYYY-MM-DD, see `memory/external-comments.md` for reception". The file preserves the full posted text for reuse as a template by future cross-posts. `drafts/` is for in-progress work only.
 
-The `memory/posted-linkedin/` directory holds two working examples:
+The `memory/posted-linkedin/` directory has a record per cross-post. Two show the two ways to get there:
 - `the-work-is-splitting.md`: drafted, posted, then moved here at the publish step. The default lifecycle.
 - `ese-bot-eu-sovereign-rag.md`: reconstructed retroactively from the live URLs because the original short-post draft diverged from what shipped and was retired. The European-alternative framing was the live reframing.
 

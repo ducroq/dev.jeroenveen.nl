@@ -86,6 +86,6 @@ Where, in your own work with an agent, has it handed you the answer to an easier
 6. Cover image: `scripts/gen-social-image.py` with the title + slug; lands at `public/social/bias-without-a-self.png`. Hook line for the card: "The ego was mostly a passenger."
 7. No in-article diagram (audited above).
 8. Inline source links (Kahneman & Frederick, Kahneman, Wason) + Sources block at the foot, per Section 7.
-9. `npm run dev`, read cold, ship via Netlify.
+9. `npm run dev`, read cold, push to `main` (GitHub Pages deploys).
 10. Cross-post to LinkedIn (Pulse + short feed post; log in `memory/external-comments.md`). Hook candidates: "A system with no ego reproduced every bias psychology blamed on ego." or "My agent handed me the answer to an easier question than the one I asked, and I almost took it."
 11. **Cross-repo evidence:** this piece is direct material for the agentic-engineering evidence project (LLM behavioural properties pattern). File an issue at `ducroq/agentic-engineering` linking the three moments to the "reproduce-don't-assess" and "LLM behavioural properties" patterns once published.

@@ -93,5 +93,5 @@ Where in your work with agents has your own confidence become the bigger risk th
 7. Generate cover image: edit headline and slug in `scripts/gen-social-image.py`, run, lands at `public/social/epistemic-humility-with-agents.png`.
 8. No diagram for this piece (audited above).
 9. Add inline source links + Sources block at the bottom of the article (style decision logged 2026-05-10).
-10. Run `npm run dev`, read cold, ship via Netlify.
+10. Run `npm run dev`, read cold, push to `main` (GitHub Pages deploys).
 11. Cross-post to LinkedIn (Pulse + short feed post + log in `memory/external-comments.md` per CLAUDE.md's three-surface default). Hook candidate for the short feed post: "The agent supplies fluency. The human supplies the doubt." Lead with that line if it survives the cold re-read.

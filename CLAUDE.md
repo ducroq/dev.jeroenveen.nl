@@ -20,18 +20,18 @@ Personal portfolio site for Jeroen Veen (Research & Engineering). Astro static s
 | Defining or auditing a term Jeroen uses (coined frames like validation, AE, ground truth; or field vocabulary like agent, workflow, evaluator-optimizer, HITL, grounding) | `docs/glossary.md`: working definitions, drift notes, AE-frame relevance |
 | Continuing a parked draft | `drafts/<slug>.md`: articles in progress live here until they ship |
 | Reviewing past LinkedIn comments or external replies | `memory/external-comments.md`: log of posted reactions and publish events with framing notes, URLs, and reception history |
-| Continuing or referencing a previously posted LinkedIn cross-post | `memory/posted-linkedin/<slug>.md`: full text of posted Pulse articles + short feed posts. Reuse as templates for new cross-posts. Records exist for `ese-bot-eu-sovereign-rag`, `the-work-is-splitting`, `senior-developers-trust-ai-less`, `the-model-is-not-the-grader`, `verification-is-a-workflow-problem`, `ai-review-is-plausibility-review` (6 as of 2026-06-08) |
+| Reusing a previously posted LinkedIn cross-post | `memory/posted-linkedin/<slug>.md`: full text of posted Pulse articles and short feed posts, as templates |
 | Filing or recalling an external post / talk / paper for later reference | `memory/external-references.md`: observed-but-not-engaged-with material (foils, vocabulary, citation candidates) |
 | Adding an article | `docs/workflows/adding-an-article.md`: full publishing workflow including draft, verification record, page file, registry, cover image, references, and LinkedIn cross-post |
-| Verifying claims in an article (draft or published) | `docs/verification/<slug>.md`: per-article anti-hallucination record. Apply Step 0 + Steps 4–6 of the [agent-ready-papers](file:///home/jeroen/repos/agent-ready-papers/templates/anti-hallucination.md) checklist for every load-bearing statistic, named study, or coined attribution before publish. Trace each number to primary source, not to an intermediate ANALYSIS file. Confidence tier maps to article language per `docs/writing-guide.md` Section 7. |
-| Generating a social/cover image for an article | `scripts/gen-social-image.py` (typographic title-card, the default). Outputs 1200×630 PNG to `public/social/<slug>.png` and doubles as the LinkedIn Pulse cover. For articles with a strong central figure, the **diagram-as-cover** variant is also valid: derive a bolder thumbnail-legible variant of the canonical SVG and compose it onto a 1200×630 canvas. Working example: `scripts/gen-model-not-grader-cover.py`. See step 7 of `docs/workflows/adding-an-article.md`. |
+| Verifying claims in an article (draft or published) | `docs/verification/<slug>.md`: one record per article. Apply Step 0 + Steps 4–6 of the [agent-ready-papers](file:///home/jeroen/repos/agent-ready-papers/templates/anti-hallucination.md) checklist to every load-bearing statistic, named study or coined attribution before publish. Trace each number to its primary source, not to an intermediate analysis. `docs/writing-guide.md` Section 7 maps confidence tier to wording. |
+| Generating a social/cover image for an article | Step 7 of `docs/workflows/adding-an-article.md`. Default: `scripts/gen-social-image.py` (title card, 1200×630 PNG to `public/social/<slug>.png`). Variant, when the article has a strong central figure: `scripts/gen-model-not-grader-cover.py`. |
 | Generating an in-article diagram or figure | `scripts/gen-<slug>-diagram.py` (sketch register: jittered SVG paths, mono lowercase labels) or `scripts/gen-<slug>-figure.py` (Tufte typographic: numbers + citation, no shapes). Output to `public/diagrams/<slug>.svg`. Keep the two registers distinct and do not mix them in one figure. Audit every figure against `docs/writing-guide.md` Section 6, "Figures". |
 | Changing layout, SEO, or meta tags | `src/layouts/Layout.astro`: head, OG tags, structured data |
 | Changing design tokens or global styles | `src/styles/global.css`: all CSS custom properties live here |
 | Stuck or debugging something weird | `memory/gotcha-log.md`: problem-fix archive. Log a fix when you find it, not at session end. |
-| Recording a provisional editorial position to revisit later | `memory/hypothesis-log.md`: Position / Alternative / Method / Revisit trigger / Review by. For bets whose evidence lives in the future — post-publish reception checks, frame-landing bets, reframe outcomes. Different from gotchas (problems solved) and commit-message decisions (decisions made). |
+| Recording a provisional editorial position to revisit later | `memory/hypothesis-log.md`: bets whose evidence lies in the future, such as reception checks and reframes |
 | Reviewing copy, design, or SEO concerns | `.claude/agents/`: three review docs from previous audit sessions |
-| Checking whether this file's or `MEMORY.md`'s state claims are still true | `sh scripts/verify-state.sh` (no args = all 8 checks). Each `<!-- verify: -->` annotation in `MEMORY.md` names the check that backs it. Most expected values are read from the claim, so correcting a document does not read as a failure. |
+| Checking whether this file's or `MEMORY.md`'s state claims are still true, and before every push | `sh scripts/verify-state.sh`. Exit 1: a claim is wrong. Exit 2: a check could not run. |
 | **Before committing** | `/review-changes`: diff-driven review, depth set by `.claude/review-profile.md`. Articles also go through steps 3 and 10 of `docs/workflows/adding-an-article.md`. |
 | A task is done, before clearing the context | `/savepoint`: reads the `## Savepoint` block below. |
 | Ending a session | `/curate`: gotcha-log promotion, freshness check, overdue hypotheses, size budget. Where the skill says `memory/MEMORY.md` <!-- placeholder --> or `memory/*.md`, also pass the root `MEMORY.md`: that is the index here. |
@@ -47,7 +47,7 @@ Personal portfolio site for Jeroen Veen (Research & Engineering). Astro static s
 - Keep the site accessible: skip-nav link, `aria-label` on external links, `:focus-visible` styles, semantic HTML
 - **LinkedIn drafts are SSoT here**, not in `work-income`. Two patterns:
   - **General LinkedIn drafts** (ideas backlog, replies, standalone posts): `drafts/linkedin-post-<topic>-unpublished.md`. Drop `-unpublished` once posted, or log the publish in `memory/external-comments.md` and delete the draft.
-  - **Article-specific cross-post drafts** (Pulse + short feed post tied to a `/writing/<slug>/` article): `drafts/<slug>-linkedin.md`. After posting, log URLs in `memory/external-comments.md` AND move the full text to `memory/posted-linkedin/<slug>.md`. See `docs/workflows/adding-an-article.md` for the lifecycle. Working examples: `ese-bot-eu-sovereign-rag`, `the-work-is-splitting`, `senior-developers-trust-ai-less`, `the-model-is-not-the-grader`, `verification-is-a-workflow-problem`, `ai-review-is-plausibility-review` (6 records as of 2026-06-08).
+  - **Article-specific cross-post drafts** (Pulse + short feed post tied to a `/writing/<slug>/` article): `drafts/<slug>-linkedin.md`. After posting, log URLs in `memory/external-comments.md` AND move the full text to `memory/posted-linkedin/<slug>.md`. See `docs/workflows/adding-an-article.md` for the lifecycle.
 
   Career strategy stays in `work-income/cv/`.
 
@@ -70,11 +70,12 @@ dev.jeroenveen.nl/
   drafts/
     <slug>.md                       # Article drafts in progress (cold-re-read parking spot)
     <slug>-linkedin.md              # Article-specific LinkedIn cross-post drafts; moved to memory/posted-linkedin/ after publish
-    linkedin-post-<topic>-unpublished.md  # General LinkedIn drafts (ideas, replies, standalone posts) — SSoT, not in work-income
+    linkedin-post-<topic>-unpublished.md  # General LinkedIn drafts (ideas, replies, standalone posts): SSoT, not in work-income
   memory/
     external-comments.md            # Publish events + reply log: URLs, reception, reusable phrasings
     external-references.md          # Observed-but-not-engaged-with external content
     gotcha-log.md                   # Problem-fix archive; reviewed at end of session
+    archive/                        # Finished entries from the logs above; not read at session start
     hypothesis-log.md               # Provisional editorial positions whose evidence lives in the future
     posted-linkedin/<slug>.md       # Full text of posted LinkedIn cross-posts (Pulse body + short feed post), for template reuse
     visual-references/              # Local reference images (gitignored; allowlist exception for files the diagram scripts reference)
@@ -86,7 +87,7 @@ dev.jeroenveen.nl/
     social/                         # Article cover / OG images (1200×630 PNG, generated)
     diagrams/                       # In-article SVG diagrams and figures (generated)
   scripts/
-    verify-state.sh                 # Checks MEMORY.md/CLAUDE.md state claims against the repo (8 checks)
+    verify-state.sh                 # Checks MEMORY.md/CLAUDE.md state claims against the repo
     gen-social-image.py             # Generates the typographic cover image for an article (default)
     gen-<slug>-cover.py             # Per-article diagram-as-cover script (variant; see gen-model-not-grader-cover.py)
     gen-<slug>-diagram.py           # Per-article sketch generators (jittered SVG paths)
