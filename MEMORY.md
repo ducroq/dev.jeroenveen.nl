@@ -10,9 +10,10 @@ Last audit: 2026-12-17 (defects)
 
 ## Next session
 
-On "continue": ask whether the owner has read `drafts/grounding-is-not-ground-truth.md`, the next article (candidate for V&V arc post 3). After the read: steps 4 to 12 of `docs/workflows/adding-an-article.md`. Open before publishing: the owner confirms claim 4 in its verification record, and the vendor pages are read again.
+No open work. The owner is not sure about writing articles like these now (2026-12-17): do not propose or draft one unless asked.
 
-Parked, both need work first:
+Parked, for if that changes:
+- `drafts/grounding-is-not-ground-truth.md`: full draft, not read by the owner. What is open stands in its verification record.
 - `drafts/cross-model-review.md`: rests on one review of one article. Needs a milder title and claims: jurors from different vendors share errors too (EXP-207 in llm-distillery). The planned test (EXP-001 in agent-ready-papers) never ran.
 - `drafts/claim-verification-is-now-a-product.md`: dated. Fieldwork was August to September 2025. LeapSpace now lists a Writing Coach, which touches its main contrast: check what it does. Name the writing-side tools that exist, and give the 39% unreliable beside the 22%.
 

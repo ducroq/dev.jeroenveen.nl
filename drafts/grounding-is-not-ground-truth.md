@@ -1,6 +1,6 @@
 # Grounding is not ground truth.
 
-> **Status:** Full first draft, 2026-12-17. Awaiting the author's read, then an overnight cold re-read.
+> **Status:** Parked by the owner, 2026-12-17. Full draft, not yet read by the author.
 > **Arc:** candidate for post 3 of the V&V arc, a methods piece from own work.
 > **Verification:** `docs/verification/grounding-is-not-ground-truth.md`.
 > **Privacy:** the owner approved the Earth Charter case on 2026-12-17. The project stays unnamed: only "a project of mine".
