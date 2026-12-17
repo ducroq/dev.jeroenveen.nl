@@ -13,7 +13,7 @@ Personal portfolio site for Jeroen Veen (Research & Engineering). Astro static s
 
 | When | Read |
 |------|------|
-| Picking up where the last session left off | `MEMORY.md` (repo root): current state, open handoff, decisions. Nothing loads it on its own; this row is what does. Read the index, not every topic file it lists. |
+| Picking up where the last session left off | `MEMORY.md` (repo root): current state, open handoff, decisions. Nothing loads it on its own; this row is what does. Read the index, not every file it names. |
 | Starting any session (framework drift) | Compare the `framework: agent-ready-projects vX.Y.Z` line in this file's header against `~/repos/agent-ready-projects/CHANGELOG.md` (local clone) or https://github.com/ducroq/agent-ready-projects/blob/master/CHANGELOG.md. If the project is behind, briefly surface the drift before starting work; `/update-drift` does the triage. Don't auto-update: adopting changes is the engineer's call. |
 | Adding or editing a project card | `docs/workflows/adding-a-project-card.md`: the `projects` array shape (`src/pages/index.astro`) and screenshot conventions |
 | Drafting in Jeroen's voice (articles, LinkedIn comments, replies, posts) | `docs/writing-guide.md`: voice, audience, LinkedIn packaging, em-dash rule, what to avoid. Applies to anything published under his name, not only `/writing/` articles |
@@ -23,7 +23,7 @@ Personal portfolio site for Jeroen Veen (Research & Engineering). Astro static s
 | Reusing a previously posted LinkedIn cross-post | `memory/posted-linkedin/<slug>.md`: full text of posted Pulse articles and short feed posts, as templates |
 | Filing or recalling an external post / talk / paper for later reference | `memory/external-references.md`: observed-but-not-engaged-with material (foils, vocabulary, citation candidates) |
 | Adding an article | `docs/workflows/adding-an-article.md`: full publishing workflow including draft, verification record, page file, registry, cover image, references, and LinkedIn cross-post |
-| Verifying claims in an article (draft or published) | `docs/verification/<slug>.md`: one record per article. Apply Step 0 + Steps 4–6 of the [agent-ready-papers](file:///home/jeroen/repos/agent-ready-papers/templates/anti-hallucination.md) checklist to every load-bearing statistic, named study or coined attribution before publish. Trace each number to its primary source, not to an intermediate analysis. `docs/writing-guide.md` Section 7 maps confidence tier to wording. |
+| Verifying claims in an article (draft or published) | `docs/verification/<slug>.md`: one record per article. Apply Step 0 + Steps 4–6 of the [agent-ready-papers](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md) checklist to every load-bearing statistic, named study or coined attribution before publish. Trace each number to its primary source, not to an intermediate analysis. `docs/writing-guide.md` Section 7 maps confidence tier to wording. |
 | Generating a social/cover image for an article | Step 7 of `docs/workflows/adding-an-article.md`. Default: `scripts/gen-social-image.py` (title card, 1200×630 PNG to `public/social/<slug>.png`). Variant, when the article has a strong central figure: `scripts/gen-model-not-grader-cover.py`. |
 | Generating an in-article diagram or figure | `scripts/gen-<slug>-diagram.py` (sketch register: jittered SVG paths, mono lowercase labels) or `scripts/gen-<slug>-figure.py` (Tufte typographic: numbers + citation, no shapes). Output to `public/diagrams/<slug>.svg`. Keep the two registers distinct and do not mix them in one figure. Audit every figure against `docs/writing-guide.md` Section 6, "Figures". |
 | Changing layout, SEO, or meta tags | `src/layouts/Layout.astro`: head, OG tags, structured data |
@@ -45,65 +45,18 @@ Personal portfolio site for Jeroen Veen (Research & Engineering). Astro static s
 - The `CNAME` file must stay as `dev.jeroenveen.nl`. GitHub Pages serves the site on that domain.
 - `.github/workflows/deploy.yml` is the live deploy: every push to `main` builds and publishes to GitHub Pages. Do not remove or disable it.
 - Keep the site accessible: skip-nav link, `aria-label` on external links, `:focus-visible` styles, semantic HTML
-- **LinkedIn drafts are SSoT here**, not in `work-income`. Two patterns:
-  - **General LinkedIn drafts** (ideas backlog, replies, standalone posts): `drafts/linkedin-post-<topic>-unpublished.md`. Drop `-unpublished` once posted, or log the publish in `memory/external-comments.md` and delete the draft.
-  - **Article-specific cross-post drafts** (Pulse + short feed post tied to a `/writing/<slug>/` article): `drafts/<slug>-linkedin.md`. After posting, log URLs in `memory/external-comments.md` AND move the full text to `memory/posted-linkedin/<slug>.md`. See `docs/workflows/adding-an-article.md` for the lifecycle.
+- **LinkedIn drafts are SSoT here**, not in `work-income`:
+  - General (ideas, replies, standalone posts): `drafts/linkedin-post-<topic>-unpublished.md`. Once posted, drop `-unpublished`, or log it in `memory/external-comments.md` and delete the draft.
+  - Cross-post for a `/writing/<slug>/` article: `drafts/<slug>-linkedin.md`. What to do after posting: `docs/workflows/adding-an-article.md`.
 
   Career strategy stays in `work-income/cv/`.
 
 ## Architecture
 
-```
-dev.jeroenveen.nl/
-  src/
-    layouts/Layout.astro            # HTML shell: head, meta, OG, structured data, fonts
-    pages/index.astro               # Homepage: projects array + hero + grid + bio + footer
-    pages/writing/index.astro       # Writing index: lists articles from src/data/writing.ts
-    pages/writing/<slug>.astro      # Individual articles (one .astro file per article)
-    data/writing.ts                 # Article metadata: slug, title, date, excerpt, readTime
-    styles/global.css               # Design tokens, reset, typography, scrollbar
-  docs/
-    writing-guide.md                # Voice, audience, LinkedIn packaging, read before drafting
-    glossary.md                     # Working definitions for terms Jeroen uses (validation, AE, ground truth, …)
-    verification/<slug>.md          # Per-article anti-hallucination audit (Step 0 + Steps 4–6, confidence tiers, Sources block)
-    workflows/                      # Numbered workflow steps for adding cards / articles, loaded on demand
-  drafts/
-    <slug>.md                       # Article drafts in progress (cold-re-read parking spot)
-    <slug>-linkedin.md              # Article-specific LinkedIn cross-post drafts; moved to memory/posted-linkedin/ after publish
-    linkedin-post-<topic>-unpublished.md  # General LinkedIn drafts (ideas, replies, standalone posts): SSoT, not in work-income
-  memory/
-    external-comments.md            # Publish events + reply log: URLs, reception, reusable phrasings
-    external-references.md          # Observed-but-not-engaged-with external content
-    gotcha-log.md                   # Problem-fix archive; reviewed at end of session
-    archive/                        # Finished entries from the logs above; not read at session start
-    hypothesis-log.md               # Provisional editorial positions whose evidence lives in the future
-    posted-linkedin/<slug>.md       # Full text of posted LinkedIn cross-posts (Pulse body + short feed post), for template reuse
-    visual-references/              # Local reference images (gitignored; allowlist exception for files the diagram scripts reference)
-  public/
-    CNAME                           # GitHub Pages custom domain
-    robots.txt                      # Crawl rules + sitemap pointer
-    site.webmanifest                # PWA manifest (name, colors)
-    screenshots/                    # Project card screenshot images (PNG, 2x retina)
-    social/                         # Article cover / OG images (1200×630 PNG, generated)
-    diagrams/                       # In-article SVG diagrams and figures (generated)
-  scripts/
-    verify-state.sh                 # Checks MEMORY.md/CLAUDE.md state claims against the repo
-    gen-social-image.py             # Generates the typographic cover image for an article (default)
-    gen-<slug>-cover.py             # Per-article diagram-as-cover script (variant; see gen-model-not-grader-cover.py)
-    gen-<slug>-diagram.py           # Per-article sketch generators (jittered SVG paths)
-    gen-<slug>-figure.py            # Per-article Tufte-style typographic figure generators
-  .github/workflows/
-    deploy.yml                      # Live deploy: builds and publishes to GitHub Pages
-  .claude/agents/                   # Three review agents (copy, design, SEO)
-  .claude/review-profile.md         # Risk tiers and guarantees for /review-changes
-  MEMORY.md                         # Memory index: current state, handoff, decisions
-  astro.config.mjs                  # Site URL + sitemap integration
-  package.json                      # Dependencies (astro, @astrojs/sitemap) and scripts
-```
-
-The homepage is one page driven by the `projects` array in `index.astro`. Each object has `title`, `desc`, `tags`, `link`, `linkLabel`, `accent` color, and optional `img` (screenshot path). Cards render in a responsive CSS grid with optional 16:9 screenshot thumbnails.
-
-The `/writing/` section is a list-plus-detail pattern: `src/data/writing.ts` is the registry; `src/pages/writing/index.astro` lists from it; each article is its own `.astro` file under `src/pages/writing/`.
+- **Homepage**: `src/pages/index.astro`, one page driven by its `projects` array. `VISIBLE_PROJECT_COUNT` sets how many cards are rendered; the rest stay in the array, not on the site.
+- **Writing**: `src/data/writing.ts` is the registry. `src/pages/writing/index.astro` and the homepage list from it; each article is its own `src/pages/writing/<slug>.astro`. An article without a registry entry is not listed.
+- **Every page** goes through `src/layouts/Layout.astro` and takes its tokens from `src/styles/global.css`.
+- **Generated, do not hand-edit**: `public/social/` and `public/diagrams/` come from `scripts/gen-*.py`. Two scripts write `senior-developers-trust-ai-less.svg`; the live one comes from `gen-senior-trust-diagram.py`.
 
 ## How to Work Here
 

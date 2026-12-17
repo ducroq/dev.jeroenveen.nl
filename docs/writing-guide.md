@@ -140,7 +140,7 @@ When citing your own work, link to the project page or the source (GitHub, the A
 
 ### Verify before publish
 
-Every load-bearing statistic, named study, or coined attribution gets a verification record at `docs/verification/<slug>.md` before the article ships. Apply Step 0 + Steps 4–6 of the [agent-ready-papers anti-hallucination checklist](file:///home/jeroen/repos/agent-ready-papers/templates/anti-hallucination.md). Trace each number to primary source, not to an intermediate ANALYSIS file or a downstream registry that says it's already verified. The fluency of an existing summary is exactly the surface where citation drift hides.
+Every load-bearing statistic, named study, or coined attribution gets a verification record at `docs/verification/<slug>.md` before the article ships. Apply Step 0 + Steps 4–6 of the [agent-ready-papers anti-hallucination checklist](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md). Trace each number to primary source, not to an intermediate ANALYSIS file or a downstream registry that says it's already verified. The fluency of an existing summary is exactly the surface where citation drift hides.
 
 Map confidence tier to article language:
 

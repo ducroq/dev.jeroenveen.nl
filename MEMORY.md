@@ -1,6 +1,6 @@
 # Memory
 
-Last audit: never
+Last audit: 2026-12-17 (defects)
 
 <!-- Index only: read in full every session, through the first row of the table in
      CLAUDE.md. Facts and pointers, a line or two each. History goes in git or
@@ -10,14 +10,13 @@ Last audit: never
 
 ## Next session
 
-On "continue": start with 1, unless the owner names something else.
+On "continue": ask the owner for 1 and 2; 3 needs no decision.
 
-1. **Run `/audit-context`.** It has not been run on this repo yet.
-2. **Owner decides: the site's direction.** ovr.news is live, which triggered the 2026-05-18 bet in `memory/hypothesis-log.md`. Does this site move to leading with the AE method?
-3. **Owner picks the next article.**
+1. **Owner decides: the site's direction.** ovr.news is live, which triggered the 2026-05-18 bet in `memory/hypothesis-log.md`. Does this site move to leading with the AE method?
+2. **Owner picks the next article.**
    - Post 3 of the V&V arc, a methods piece: `drafts/two-reviews-missed-what-reproduction-caught.md` or `drafts/cross-model-review.md`. Both are complete first drafts awaiting review.
    - Separate from the arc: `drafts/claim-verification-is-now-a-product.md`, awaiting a cold re-read. Open item: the survey's fieldwork dates.
-4. **Get `held_out_pipeline.json` <!-- placeholder --> off gpu-server and into the vmodel.eu repo**, whether or not the article below ships. It is the only known copy.
+3. **Get `held_out_pipeline.json` <!-- placeholder --> off gpu-server and into the vmodel.eu repo**, whether or not the article below ships. It is the only known copy.
 
 Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares against labels that turned out to be rule-generated, not human (vmodel.eu issue #162). It needs teacher grades; re-running the measurement (E5) will not settle it.
 
@@ -30,17 +29,6 @@ Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares ag
 - V&V arc: posts 1 (`the-work-is-splitting`) and 2 (`senior-developers-trust-ai-less`) are out. Post 3 must be a methods piece from own work. `who-runs-the-drc` was pulled and `ai-productivity-software-bias` shelved: neither closes the arc.
 - Standalone LinkedIn draft, ready to post: `drafts/linkedin-post-better-hallucination-prompt-unpublished.md`.
 - No test suite: a clean build is the gate. <!-- verify: sh scripts/verify-state.sh build -->
-
-## Topic Files
-
-| File | When to load |
-|------|--------------|
-| `docs/writing-guide.md` | Before drafting or reviewing anything published under Jeroen's name |
-| `memory/gotcha-log.md` | Stuck or debugging |
-| `memory/hypothesis-log.md` | Taking or reviewing an editorial bet |
-| `memory/external-comments.md` | Logging a post, or checking how the last ones did |
-| `memory/external-references.md` | Looking for outside material to cite or write against |
-| `memory/archive/` | Only when tracing something old |
 
 ## Active Decisions
 
@@ -60,4 +48,4 @@ Declined at v1.57.0 (2026-12-17), so the next drift check does not re-derive it:
 - **Verification hooks** (v1.14.0): a build after every edit was judged not worth it.
 - **Cheaper HIGH review tier** (v1.45.1): upstream says its evidence does not support switching.
 - `/release` does not apply: no versions, a push to `main` deploys.
-- `CLAUDE.md` has no Key Paths section: its Architecture tree and first table cover it.
+- `CLAUDE.md` has no Key Paths section: its Architecture section and first table cover it.
