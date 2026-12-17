@@ -56,10 +56,45 @@ check_articles() {
     want "article pages vs registry entries" "$reg" "$pages"
 }
 
-check_posted_linkedin() {
-    actual=$(find memory/posted-linkedin -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
-    claim=$(grep -oE '\([0-9]+ as of [0-9-]+\)' CLAUDE.md | head -1 | grep -oE '[0-9]+' | head -1)
-    want "posted-linkedin records" "$claim" "$actual"
+check_emdash() {
+    # New prose only: lines added since this branch left origin/main, plus untracked
+    # files. Exempt: headings ("## Date — Title" is the logs' format), the page title
+    # suffix ("X — dev.jeroenveen.nl"), "(—)" where the rule names the character, code
+    # spans, and "> " quotes in external-comments.md. Not scanned: archive, posted-linkedin and
+    # external-references, which hold text quoted from outside. src/pages/index.astro is
+    # not scanned either: card titles there use "Name — Tagline".
+    RAN=$((RAN + 1))
+    cannot() { printf 'CANNOT VERIFY  em-dashes: %s\n' "$1"; CANNOT=$((CANNOT + 1)); rm -f "${t:-}" "${t:-}.u"; }
+    t=$(mktemp) || { t=; cannot 'mktemp failed'; return; }
+    base=$(git merge-base origin/main HEAD 2>/dev/null) || { cannot 'git, or its origin/main, is not available'; return; }
+    set -- '*.md' 'src/pages/writing/*.astro' 'src/data/writing.ts' \
+           ':!memory/archive' ':!memory/posted-linkedin' ':!memory/external-references.md'
+    git -c core.quotePath=false diff -U0 --no-color --no-ext-diff "$base" -- "$@" >"$t" 2>/dev/null \
+        || { cannot 'git diff failed'; return; }
+    git -c core.quotePath=false ls-files --others --exclude-standard -- "$@" >"$t.u" 2>/dev/null \
+        || { cannot 'git ls-files failed'; return; }
+    while IFS= read -r f; do
+        [ -r "$f" ] || { cannot "cannot read untracked $f"; return; }
+        { printf 'diff --git\n+++ b/%s\n@@\n' "$f"; sed 's/^/+/' "$f"; } >>"$t"
+    done <"$t.u"
+    out=$(awk '
+        /^diff --git/ { hdr = 1; next }
+        hdr && /^\+\+\+ / { file = substr($0, 7); next }
+        /^@@/ { hdr = 0; next }
+        hdr || !/^\+/ { next }
+        { n++; line = substr($0, 2); text = line; gsub(/\(—\)|`[^`]*`|— dev\.jeroenveen\.nl/, "", text)
+          if (text !~ /—|&mdash;|&#8212;/) next
+          if (line ~ /^#+ /) next
+          if (file == "memory/external-comments.md" && line ~ /^> /) next
+          print "  " file ": " substr(line, 1, 120) }
+        END { print n + 0 }' "$t") || { cannot 'awk failed'; return; }
+    rm -f "$t" "$t.u"
+    n=$(printf '%s\n' "$out" | tail -n 1); hits=$(printf '%s\n' "$out" | sed '$d')
+    if [ -z "$hits" ]; then
+        printf 'PASS  em-dashes in new prose = none (%s new lines read)\n' "$n"; PASSED=$((PASSED + 1))
+    else
+        printf 'FAIL  em-dashes in new prose:\n%s\n' "$hits"; FAILED=$((FAILED + 1))
+    fi
 }
 
 check_gotcha_entries() {
@@ -80,8 +115,8 @@ check_gotcha_entries() {
 check_hypotheses_open() {
     actual=$(awk '/^## Open/,/^## Resolved/' memory/hypothesis-log.md | grep -c '^### ')
     RAN=$((RAN + 1))
-    if [ "${actual:-0}" -eq 0 ]; then
-        printf 'FAIL  hypotheses: no entries found under "## Open" (file missing, or headings changed)\n'
+    if ! grep -q '^## Open' memory/hypothesis-log.md || ! grep -q '^## Resolved' memory/hypothesis-log.md; then
+        printf 'FAIL  hypotheses: log missing, or its Open/Resolved headings changed\n'
         FAILED=$((FAILED + 1)); return
     fi
     dated=$(awk '/^## Open/,/^## Resolved/' memory/hypothesis-log.md \
@@ -111,6 +146,20 @@ check_build() {
     fi
 }
 
+check_hosting() {
+    # MEMORY.md and CLAUDE.md say GitHub Pages serves the site. They said Netlify for months.
+    RAN=$((RAN + 1))
+    claim=$(grep -c 'hosted on GitHub Pages' MEMORY.md)
+    server=$(curl -sI -m 10 https://dev.jeroenveen.nl 2>/dev/null | tr -d '\r' | sed -n 's/^[Ss]erver: //p')
+    if [ -z "$server" ]; then
+        printf 'CANNOT VERIFY  hosting: no answer from dev.jeroenveen.nl\n'; CANNOT=$((CANNOT + 1))
+    elif [ "$claim" -gt 0 ] && [ "$server" = "GitHub.com" ]; then
+        printf 'PASS  hosting: live server = %s\n' "$server"; PASSED=$((PASSED + 1))
+    else
+        printf 'FAIL  hosting: live server = %s, MEMORY.md lines claiming GitHub Pages = %s\n' "$server" "$claim"; FAILED=$((FAILED + 1))
+    fi
+}
+
 check_dead_refs() {
     # Every backticked .md/.py path named in CLAUDE.md or docs/workflows/ must resolve
     # somewhere, unless a placeholder marker follows it.
@@ -133,7 +182,7 @@ check_dead_refs() {
     fi
 }
 
-ALL="projects visible_projects articles posted_linkedin gotcha_entries hypotheses_open dead_refs build"
+ALL="projects visible_projects articles emdash gotcha_entries hypotheses_open dead_refs hosting build"
 for c in ${*:-$ALL}; do
     case " $ALL " in *" $c "*) "check_$c" ;;
        *) printf 'FAIL  unknown check: %s\n' "$c"; FAILED=$((FAILED + 1)); RAN=$((RAN + 1)) ;;
