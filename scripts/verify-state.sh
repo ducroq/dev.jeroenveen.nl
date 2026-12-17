@@ -22,11 +22,13 @@ set -u
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT" || exit 2
-RAN=0 PASSED=0 FAILED=0
+RAN=0 PASSED=0 FAILED=0 CANNOT=0
 
 want() { # want <label> <expected> <actual>
     RAN=$((RAN + 1))
-    if [ "$2" = "$3" ]; then
+    if [ -z "$2" ] || [ -z "$3" ]; then   # empty = empty is a missing input, not a match
+        printf 'FAIL  %s: nothing to compare (claimed "%s", found "%s")\n' "$1" "$2" "$3"; FAILED=$((FAILED + 1))
+    elif [ "$2" = "$3" ]; then
         printf 'PASS  %s = %s\n' "$1" "$3"; PASSED=$((PASSED + 1))
     else
         printf 'FAIL  %s = %s (claimed %s)\n' "$1" "$3" "$2"; FAILED=$((FAILED + 1))
@@ -63,14 +65,14 @@ check_posted_linkedin() {
 check_gotcha_entries() {
     # Reconciled two ways: headings and bodies must agree, so a heading-level
     # mistake cannot return a plausible number.
-    h=$(grep -cE '^#{2,3} ' memory/gotcha-log.md)
+    h=$(grep -cE '^### ' memory/gotcha-log.md)
     b=$(grep -c '^\*\*Problem\*\*' memory/gotcha-log.md)
     RAN=$((RAN + 1))
-    if [ "$h" -gt "$b" ]; then
-        printf 'PASS  gotcha entries (bodies) = %s, headings incl. sections = %s\n' "$b" "$h"
+    if [ "${b:-0}" -gt 0 ] && [ "${h:-0}" -eq "$b" ]; then
+        printf 'PASS  gotcha entries (bodies) = %s, entry headings = %s (both include the template)\n' "$b" "$h"
         PASSED=$((PASSED + 1))
     else
-        printf 'FAIL  gotcha headings (%s) do not exceed bodies (%s) — the extractor is wrong\n' "$h" "$b"
+        printf 'FAIL  gotcha entry headings (%s) and bodies (%s) differ, or there are none\n' "${h:-0}" "${b:-0}"
         FAILED=$((FAILED + 1))
     fi
 }
@@ -78,6 +80,16 @@ check_gotcha_entries() {
 check_hypotheses_open() {
     actual=$(awk '/^## Open/,/^## Resolved/' memory/hypothesis-log.md | grep -c '^### ')
     RAN=$((RAN + 1))
+    if [ "${actual:-0}" -eq 0 ]; then
+        printf 'FAIL  hypotheses: no entries found under "## Open" (file missing, or headings changed)\n'
+        FAILED=$((FAILED + 1)); return
+    fi
+    dated=$(awk '/^## Open/,/^## Resolved/' memory/hypothesis-log.md \
+            | grep -cE 'Review by:\*\* [0-9]{4}-[0-9]{2}-[0-9]{2}')
+    if [ "$dated" -lt "$actual" ]; then
+        printf 'FAIL  hypotheses: %s open but only %s with a Review by date\n' "$actual" "$dated"
+        FAILED=$((FAILED + 1)); return
+    fi
     overdue=$(awk '/^## Open/,/^## Resolved/' memory/hypothesis-log.md \
               | grep -oE '\*\*Review by:\*\* [0-9]{4}-[0-9]{2}-[0-9]{2}|Review by:\*\* [0-9]{4}-[0-9]{2}-[0-9]{2}' \
               | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' \
@@ -89,8 +101,8 @@ check_hypotheses_open() {
 
 check_build() {
     RAN=$((RAN + 1))
-    if [ ! -d node_modules ]; then
-        printf 'CANNOT VERIFY: node_modules absent — run npm install\n'; return
+    if [ ! -d node_modules ] || ! command -v npm >/dev/null 2>&1; then
+        printf 'CANNOT VERIFY  astro build: npm or node_modules absent (run npm install)\n'; CANNOT=$((CANNOT + 1)); return
     fi
     if npm run build >/dev/null 2>&1; then
         printf 'PASS  astro build = clean\n'; PASSED=$((PASSED + 1))
@@ -100,18 +112,23 @@ check_build() {
 }
 
 check_dead_refs() {
-    # Every backticked .md/.py path named in CLAUDE.md must resolve somewhere.
-    missing=$(grep -oE '`[a-zA-Z0-9_./-]+\.(md|py)`' CLAUDE.md | tr -d '`' | sort -u \
+    # Every backticked .md/.py path named in CLAUDE.md or docs/workflows/ must resolve
+    # somewhere, unless a placeholder marker follows it.
+    refs=$(cat CLAUDE.md docs/workflows/*.md | sed 's/`[^`]*` <!-- placeholder -->//g' \
+        | grep -oE '`[a-zA-Z0-9_./-]+\.(md|py)`')
+    missing=$(printf '%s\n' "$refs" | tr -d '`' | sort -u \
         | while read -r f; do
             find . -name "$(basename "$f")" -not -path './node_modules/*' \
                  -not -path './.git/*' -not -path './dist/*' -print -quit 2>/dev/null \
                  | grep -q . || echo "$f"
           done)
     RAN=$((RAN + 1))
-    if [ -z "$missing" ]; then
-        printf 'PASS  CLAUDE.md file references = all resolve\n'; PASSED=$((PASSED + 1))
+    if [ ! -s CLAUDE.md ] || [ -z "$refs" ]; then
+        printf 'FAIL  file references: none extracted, so nothing was checked\n'; FAILED=$((FAILED + 1))
+    elif [ -z "$missing" ]; then
+        printf 'PASS  CLAUDE.md and docs/workflows file references = all resolve\n'; PASSED=$((PASSED + 1))
     else
-        printf 'FAIL  CLAUDE.md names files that do not exist: %s\n' "$(echo "$missing" | tr '\n' ' ')"
+        printf 'FAIL  CLAUDE.md or docs/workflows names files that do not exist: %s\n' "$(echo "$missing" | tr '\n' ' ')"
         FAILED=$((FAILED + 1))
     fi
 }
@@ -123,5 +140,7 @@ for c in ${*:-$ALL}; do
     esac
 done
 
-printf 'ran %d checks: %d passed, %d failed\n' "$RAN" "$PASSED" "$FAILED"
-[ "$FAILED" -eq 0 ]
+printf 'ran %d checks: %d passed, %d failed, %d could not run\n' "$RAN" "$PASSED" "$FAILED" "$CANNOT"
+# Exit 1 = a claim is wrong or its input is missing; 2 = nothing failed, but a check could not run.
+[ "$FAILED" -eq 0 ] || exit 1
+[ "$CANNOT" -eq 0 ] || exit 2
