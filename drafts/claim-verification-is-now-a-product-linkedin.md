@@ -4,7 +4,7 @@
 > **Strategy:** Both surfaces (Pulse + short post), same call as the previous five cross-posts; site authority still young.
 > **Hashtag set:** #AI #AugmentedEngineering #ResearchIntegrity
 >
-> **Decision: link to Elsevier's promo post?** No, not in either body. Rationale: (a) the durable artifacts are the report page and press release, which the article already links; the promo post is marketing surface and adds no evidence; (b) linking a company's campaign post mostly feeds their campaign metrics and frames this piece as a reaction to an ad rather than an argument about a launch; (c) the piece half-credits, half-critiques Elsevier, and anchoring it on their ad sharpens the "dunking" reading we want to avoid. **Optional move after posting:** drop the promo-post URL in a first comment ("the launch post that prompted this: ...") if a cross-reference feels useful, or leave a short pointer comment *on their post* linking the article once reception on our side is known. Their post URL is filed in `memory/external-references.md` (2026-06-12 entry) either way.
+> **Decision: link to Elsevier's promo post?** No, not in either body. Rationale: (a) the durable artifacts are the report page and press release, which the article already links; the promo post is marketing surface and adds no evidence; (b) linking a company's campaign post mostly feeds their campaign metrics and frames this piece as a reaction to an ad rather than an argument about a launch; (c) the piece half-credits, half-critiques Elsevier, and anchoring it on their ad sharpens the "dunking" reading we want to avoid. **Optional move after posting:** drop the promo-post URL in a first comment ("the launch post that prompted this: ...") if a cross-reference feels useful, or leave a short pointer comment *on their post* linking the article once reception on our side is known. Their post URL is filed in `memory/archive/external-references.md` (2026-06-12 entry) either way.
 >
 > **Decision: company hashtags (#Elsevier #LeapSpace)?** No. Company hashtags are brand-follower channels: they put the post in front of people tracking the brand, including its comms team, and they read as affiliation or campaign-riding on a post that is neither. Naming Elsevier and LeapSpace in the text (which we do, repeatedly) is what carries search and mention-pickup. Topic hashtags stay; #DeveloperProductivity from the arc set is swapped for #ResearchIntegrity because this piece's second audience is research-adjacent, not dev-productivity.
 
@@ -52,7 +52,7 @@ If an AI assistant helped write your last document, what checked its claims befo
 2. Publish the Pulse article, copy its URL.
 3. Paste the Pulse URL into the short post placeholder. Publish the short post.
 4. Log all three URLs in `memory/external-comments.md` with a 5-7 day check-in note.
-5. Move this file to `memory/posted-linkedin/claim-verification-is-now-a-product.md`, update the status header.
+5. Move this file to `memory/archive/posted-linkedin/claim-verification-is-now-a-product.md`, update the status header.
 
 ## Notes for next time
 

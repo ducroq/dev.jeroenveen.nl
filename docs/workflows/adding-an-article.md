@@ -21,7 +21,7 @@ The publishing workflow for a `/writing/` article on `dev.jeroenveen.nl`.
 11. Commit and push to `main`. GitHub Actions rebuilds and deploys. **Pre-push gates:**
     - **Verification record present or skip recorded.** Confirm that step 3 was resolved either way. Either `docs/verification/<slug>.md` exists, or the draft's status header records why it was skipped. A missing verification record without a recorded skip-decision is the gotcha-log 2026-06-02 failure mode.
     - **Linked external repos are publicly accessible.** If the article inline-links to a GitHub repo (notably `agent-ready-papers` in the framework-handoff family), confirm public visibility before push: `gh api repos/<owner>/<repo> --jq .visibility` should return `public`. A 404'd primary-source link survives every other check, including the cross-model review pass that operates on prose rather than transport (gotcha-log 2026-06-05). This gate retroactively unbreaks earlier articles too: when `agent-ready-papers` flipped public on 2026-06-05, the same link in `verification-is-a-workflow-problem.astro` resolved without any code change. The pattern: link-visibility lives in repo-visibility, not in the .astro file.
-12. **Delete the source draft** at `drafts/<slug>.md` once the article is live. `drafts/` is for in-progress work only. The canonical published copy lives at `src/pages/writing/<slug>.astro`; the verification record lives at `docs/verification/<slug>.md`; the LinkedIn cross-post (if any) lives at `memory/posted-linkedin/<slug>.md`. The pre-publish markdown draft is redundant once those three exist.
+12. **Delete the source draft** at `drafts/<slug>.md` once the article is live. `drafts/` is for in-progress work only. The canonical published copy lives at `src/pages/writing/<slug>.astro`; the verification record lives at `docs/verification/<slug>.md`; the LinkedIn cross-post (if any) lives at `memory/archive/posted-linkedin/<slug>.md`. The pre-publish markdown draft is redundant once those three exist.
 
 ## LinkedIn cross-post (after the article is live)
 
@@ -31,15 +31,20 @@ The default packaging for a published article is **all three surfaces**:
 2. **Short feed post**: links to the Pulse article (or to the website, depending on goal). Hook in first ~210 chars; one comment prompt at the end.
 3. **Canonical home**: the dev.jeroenveen.nl article page itself.
 
+What LinkedIn does without telling you:
+- **It caches the preview image by URL.** Get the image right before the first paste. To change it later, give the file a new name; Post Inspector, a redeploy or a query string do not help. Check the deployed page's `og:image`, not the config (Quarto prefers a page's first figure over the site image: set `image:` in the page's own front matter).
+- **It fixes the Pulse slug at the first draft title.** Leave the URL as a placeholder in the short post until the Pulse article is live.
+- **It changes UK spelling to US.** Before copying Pulse text back to the site, check `-ise` endings and words like "math".
+
 Draft both LinkedIn pieces in `drafts/<slug>-linkedin.md` before publishing. After posting:
 
 1. Log the publish in `memory/external-comments.md` with all three URLs and a 5–7 day check-in note (which surface out-reached, what landed, what to feed into the next post).
-2. Move the draft from `drafts/<slug>-linkedin.md` to `memory/posted-linkedin/<slug>.md` and update its status header from "Ready to publish" (or similar) to "Published YYYY-MM-DD, see `memory/external-comments.md` for reception". The file preserves the full posted text for reuse as a template by future cross-posts. `drafts/` is for in-progress work only.
+2. Move the draft from `drafts/<slug>-linkedin.md` to `memory/archive/posted-linkedin/<slug>.md` and update its status header from "Ready to publish" (or similar) to "Published YYYY-MM-DD, see `memory/external-comments.md` for reception". The file preserves the full posted text for reuse as a template by future cross-posts. `drafts/` is for in-progress work only.
 
-The `memory/posted-linkedin/` directory has a record per cross-post. Two show the two ways to get there:
+The `memory/archive/posted-linkedin/` directory has a record per cross-post. Two show the two ways to get there:
 - `the-work-is-splitting.md`: drafted, posted, then moved here at the publish step. The default lifecycle.
 - `ese-bot-eu-sovereign-rag.md`: reconstructed retroactively from the live URLs because the original short-post draft diverged from what shipped and was retired. The European-alternative framing was the live reframing.
 
-Either path is acceptable. Default workflow: move the draft when the posted text materially matches it. For divergent posts (significant rewrites between draft and live), capture the live text directly into `memory/posted-linkedin/<slug>.md` after publish.
+Either path is acceptable. Default workflow: move the draft when the posted text materially matches it. For divergent posts (significant rewrites between draft and live), capture the live text directly into `memory/archive/posted-linkedin/<slug>.md` after publish.
 
 The Pulse vs short-post-only choice is a tradeoff. Pulse gives more LinkedIn reach but creates a duplicate-content situation that hurts website SEO (LinkedIn Pulse can outrank a young site). Default to both surfaces while the site is young and inbound is thin; revisit when the site has authority.

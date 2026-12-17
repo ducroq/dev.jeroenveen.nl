@@ -95,7 +95,7 @@ usual packaging work:
   makes it get answered. It also invites former students to say hello, which is most of the point
   of announcing at all.
 
-**Language.** English, matching every prior post in `memory/posted-linkedin/`. If the following
+**Language.** English, matching every prior post in `memory/archive/posted-linkedin/`. If the following
 is mostly Dutch, a Dutch version is worth considering: the shared-experience hook works harder in
 the reader's own language, and the courses themselves were partly Dutch.
 

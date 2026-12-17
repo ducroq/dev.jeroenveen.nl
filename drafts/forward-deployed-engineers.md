@@ -2,7 +2,7 @@
 
 *Status: seed note, parked for later AE writing. Captured 2026-05-12 from a chat excerpt about the FDE role (Palantir-pioneered, now copied by OpenAI/Anthropic).*
 
-*Cross-link: this is plausibly the same trend the breathless "Agentic Consulting Mega Companies" LinkedIn post (logged in `memory/external-references.md` candidate) was reacting to. That post saw it as consulting-disruption; this framing sees it as vendor-embedded-engineering. Same trend, different angles. Worth holding both.*
+*Cross-link: this is plausibly the same trend the breathless "Agentic Consulting Mega Companies" LinkedIn post (logged in `memory/archive/external-references.md` candidate) was reacting to. That post saw it as consulting-disruption; this framing sees it as vendor-embedded-engineering. Same trend, different angles. Worth holding both.*
 
 ---
 

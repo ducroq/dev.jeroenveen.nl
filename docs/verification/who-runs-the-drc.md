@@ -233,7 +233,7 @@ gumyr. (n.d.). build123d.
 6. ~~**Embed the Sources block**~~ ✅ Done 2026-05-18. Inline links on first mention of each cited source (Adafruit, tscircuit homepage, tscircuit docs, Zoo, cad-khana, build123d). Sources block at article end, alphabetical by org/author.
 7. ~~**Length pass**~~ ✅ Decision 2026-05-18: accept ~1130 words (after Pass-2 edits). Comparative three-platform structure justifies the length; sits inside the 800-1500 writing-guide range.
 8. ~~**Move to `src/pages/writing/who-runs-the-drc.astro`**~~ ✅ Done 2026-05-18. Registered in `src/data/writing.ts`. Cover image generated at `public/social/who-runs-the-drc.png` (typographic register, three-line headline with build-system line in amber). No in-article diagram (decision per visual-register memory rule — the three-platform parallel prose is already a figure-in-prose).
-9. **LinkedIn cross-post draft** at `drafts/who-runs-the-drc-linkedin.md` (after the article ships). Move to `memory/posted-linkedin/who-runs-the-drc.md` after posting.
+9. **LinkedIn cross-post draft** at `drafts/who-runs-the-drc-linkedin.md` (after the article ships). Move to `memory/archive/posted-linkedin/who-runs-the-drc.md` after posting.
 
 ---
 

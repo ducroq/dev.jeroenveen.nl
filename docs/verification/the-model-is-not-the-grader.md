@@ -17,7 +17,7 @@ This piece has no external statistics, no named studies, and no quantitative cla
 | Check | Result |
 |---|---|
 | Are these terms in circulation? | ✓ All five appear in standard LLM-eval / agent-pattern vocabulary |
-| Primary references | `docs/glossary.md` field-vocabulary section (llm-as-judge, evaluator-optimizer/critic-actor); Anthropic's "Building effective agents" essay (evaluator-optimizer); the "15 Agent Patterns" post filed in `memory/external-references.md` (all five) |
+| Primary references | `docs/glossary.md` field-vocabulary section (llm-as-judge, evaluator-optimizer/critic-actor); Anthropic's "Building effective agents" essay (evaluator-optimizer); the "15 Agent Patterns" post filed in `memory/archive/external-references.md` (all five) |
 | Step 4 (scope match) | ✓ All five patterns are mechanisms where an LLM evaluates LLM output. The article's characterisation matches what these patterns are designed to do. |
 | Step 5 (exact location) | Glossary entries on evaluator-optimizer / critic-actor, llm-as-judge are house-defined; the 15-pattern foil entry lists all five as Tier 3 patterns. |
 | Step 6 (the shared-property characterisation) | ✓ The "evaluator inherits the actor's assumptions" reading is exactly what the glossary's evaluator-optimizer entry says under "Drift to watch for": *"the patterns presume the evaluator or critic is independent of the actor. In production this is usually false: same team builds both, same training distribution underlies both, often the same base model with different prompts."* |

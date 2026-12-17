@@ -76,3 +76,22 @@ classification would be more informative if this one is settled first.
 **Outcome (2026-05-18, same-day pull after publish):** Refuted at the arc level. The reframe correctly pointed away from literature-bias complaint and toward practitioner observation, and the three-platform comparative (`who-runs-the-drc`) shipped that day. Within roughly two hours of publishing, the deeper diagnosis surfaced: the article is doing AE-cross-domain work, not V&V arc closure. Post 2 promised the survey/research asymmetry in non-software domains; the published article delivered a platform-architecture comparison in non-software AI. Same domain, different topic. The piece pre-empted the methods pieces that should be the V&V arc closer (Reproduce-Don't-Assess, OPAL's layered verification, the assertion patterns used in own work). Pulled the same day. Article body, draft, verification record, and cover image retained for potential recast as an AE-cross-domain piece in a sibling arc. The article never reached LinkedIn cross-post; lived on the site for about two hours, zero known external readers.
 
 **Larger lesson logged:** When substituting a draft for an arc position, audit against the arc's *promised topic* (from prior posts' forward-looks), not just against the draft's own merits. The substitution attempt (`who-runs-the-drc` for `ai-productivity-software-bias`) seemed better in isolation because the new draft was concrete and well-argued; it was actually worse for the arc because Post 2 had promised one specific follow-on topic (survey-data asymmetry) and the substitute delivered a different topic (platform architecture). Both involve hardware; only one is a V&V arc continuation. Both candidate post-3 drafts (`ai-productivity-software-bias` shelved; `who-runs-the-drc` pulled) are now off the V&V arc track.
+
+---
+
+### [2026-05-18] First inversion trigger fires within 12 months
+
+**Outcome (2026-12-17):** Confirmed. ovr.news went public on 2026-11-24, which is trigger 2. A fired trigger did not settle the inversion itself: the owner said not yet, projects stay first. That follow-up is in `MEMORY.md`, Active Decisions.
+
+**Position (provisional):** dev.jeroenveen.nl is in deliberate mid-drift toward AE-method-leading positioning (see `project_inversion_plan.md` <!-- placeholder --> in auto-memory). Three candidate inversion triggers are named: (1) critical mass of AE-pattern articles at the AE site, (2) ovr.news launch needing a clean personal-site point-of-reference, (3) external use of "augmented engineering" returning to Jeroen and sticking. **At least one will fire within 12 months of today, i.e. by 2027-05-18.**
+
+**Alternative:** None of the three triggers fire. The drift continues passively but no inflection point arrives. Signal: no critical mass of AE patterns published at the AE site; ovr.news pushed beyond 12 months; no external "augmented engineering" return. Site stays as "dev projects + writing" without the inversion forcing itself.
+
+**Method:** Quarterly check at 2026-08-18, 2026-11-18, 2027-02-18, 2027-05-18. Each check asks: did any trigger fire? What's closest? If by 2027-05-18 no trigger has fired, Position is refuted and the inversion plan needs revisiting — maybe a fourth trigger is needed; maybe the positioning model itself needs revision.
+
+**Revisit trigger:** Any of: (1) AE site publishes its 5th-or-later named pattern; (2) ovr.news has a public surface; (3) someone uses "augmented engineering" in writing about Jeroen's work or back at him; (4) quarterly calendar checkpoints above.
+
+**Review by:** 2027-05-18 — long-horizon backstop.
+
+**Domain:** Site strategy, AE positioning, inversion plan
+**Status:** TRIGGERED (2026-12-17): ovr.news is public since its launch on 2026-11-24, which is Revisit trigger 2. The checks of 2026-08-18 and 2026-11-18 were missed. Not fired: the AE site has 4 pattern pages, against 5 needed. Trigger 3 was not checked. Owner, 2026-12-17: not yet, projects stay first. Next check 2027-02-18. The plan file it cites is lost, so the position above is all there is.

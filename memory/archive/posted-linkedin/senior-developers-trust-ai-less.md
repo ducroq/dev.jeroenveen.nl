@@ -67,7 +67,7 @@ https://www.linkedin.com/pulse/senior-developers-trust-ai-less-than-juniors-jero
 2. Paste that URL into the short post in place of the placeholder.
 3. Publish the short post.
 4. Log this engagement in `memory/external-comments.md` after a day or two. Note any replies worth tracking, what landed, what didn't.
-5. After publish: move this file from `drafts/` to `memory/posted-linkedin/senior-developers-trust-ai-less.md`, update its status header (per `docs/workflows/adding-an-article.md`).
+5. After publish: move this file from `drafts/` to `memory/archive/posted-linkedin/senior-developers-trust-ai-less.md`, update its status header (per `docs/workflows/adding-an-article.md`).
 
 ## Notes for next time
 

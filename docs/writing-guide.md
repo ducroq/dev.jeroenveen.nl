@@ -67,6 +67,7 @@ Articles cross-post to LinkedIn, where the title, opening sentence, and a commen
 - [ ] **Lead with the strongest line.** Find the most quotable, debate-starting sentence in the draft. Move it to the top, or to the title, or to the subtitle. Strong lines buried at paragraph seven do not travel.
 - [ ] **One comment prompt at the end.** A sentence that publicly asks the reader something they would answer in comments. Without it, engagement caps at reactions and the algorithm does not push the post into second-degree networks.
 - [ ] **Watch for extractable standalone posts inside long articles.** If a section could carry its own LinkedIn post, you may be burying it. Either pull it out for a separate piece or commit to subordinating it.
+- [ ] **Subtitle says where the piece comes from**, not what it leaves out: "An observation from a year of building a production AI tool". A constraint on what you can show goes in the first paragraphs.
 - [ ] **Voice intact.** Restrained, specific, modest. The fix for low engagement is in *packaging* (title, opening, hook, CTA), not in adopting a louder tone.
 
 ### What "argument-form title" looks like
@@ -113,6 +114,7 @@ These show up reliably when drafts drift toward institutional or academic framin
 | LinkedIn AI shape: hot-take opener, one-line paragraphs, emoji or checkmark bullets, a neatly packaged lesson, "What do you think?" | Copywriters and LinkedIn's own editors read it as AI-written (`~/repos/voice/research/2026-12-02-ai-detection/`) | Paragraphs of the length the thought needs; a comment prompt specific to the piece (§8) |
 | Every bullet opening with a **bold label:**; two-part colon titles | Same source | Plain bullets, or a sentence; a title that says the finding |
 | "If you are building in this space, get in touch" stacked at the bottom | Reads as fundraising | One soft contact line at most. Not on every piece |
+| Argument-mode, when the system or its numbers cannot be shown | Without a scene or a number, prose turns into essay-defence | Find an indirect scene, or state the limitation in the closing paragraph |
 | Framework labels: "P1 Validation Primacy," "Three-Layer Competency Architecture" | PhD-defence flavour | Use the underlying idea without the capitalised label |
 | **Em-dashes (—)**, checked by `sh scripts/verify-state.sh emdash` | Personal voice preference: dislike. Also a known LLM tic; graders and discerning readers spot them | Avoid. Use a colon for list-introduction (`output: the code, the schematic`), a comma or period for pauses, or restructure the sentence. Hyphens (`-`) and en-dashes (`–`) for ranges are fine. **Scope:** the em-dash rule applies to *prose* committed to this repo (articles, glossary entries, draft notes, internal docs, commit messages), not only voice-channel output. The rule is about the repo's prose style. **Non-prose contexts are exempt:** UI labels, project-card titles, navigation separators, and similar short-form headings can use em-dashes if the established pattern does. Canonical example: the project-card titles in `src/pages/index.astro` follow `Name — Tagline`. |
 
@@ -192,11 +194,13 @@ Options that have worked:
 - **A forward look**: "In the next pieces I will write about what I have been noticing, starting with where the work has actually changed."
 - **An open question**: leave the reader holding the tension.
 
-Pick one. Not three.
+Pick one. Not three. It must not claim more than the body does: if the body hedges, the CTA cannot attack the alternative.
 
 ---
 
 ## 9. Pre-publish review pass
+
+The owner decides on titles, covers and voice. When they propose something, build that first and name concrete risks; do not answer with a menu. "It differs from the other covers" is a weak objection on a personal site. A new name in an existing family (`agent-ready-X`) keeps the family's level: X is something you produce.
 
 Read the draft as the target reader (Section 2). Specifically check:
 

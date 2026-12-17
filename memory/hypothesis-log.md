@@ -39,20 +39,7 @@ Lifecycle: **open** → dormant → revisit (with evidence) → resolved (close 
 
 ## Open
 
-### [2026-05-18] First inversion trigger fires within 12 months
-
-**Position (provisional):** dev.jeroenveen.nl is in deliberate mid-drift toward AE-method-leading positioning (see `project_inversion_plan.md` <!-- placeholder --> in auto-memory). Three candidate inversion triggers are named: (1) critical mass of AE-pattern articles at the AE site, (2) ovr.news launch needing a clean personal-site point-of-reference, (3) external use of "augmented engineering" returning to Jeroen and sticking. **At least one will fire within 12 months of today, i.e. by 2027-05-18.**
-
-**Alternative:** None of the three triggers fire. The drift continues passively but no inflection point arrives. Signal: no critical mass of AE patterns published at the AE site; ovr.news pushed beyond 12 months; no external "augmented engineering" return. Site stays as "dev projects + writing" without the inversion forcing itself.
-
-**Method:** Quarterly check at 2026-08-18, 2026-11-18, 2027-02-18, 2027-05-18. Each check asks: did any trigger fire? What's closest? If by 2027-05-18 no trigger has fired, Position is refuted and the inversion plan needs revisiting — maybe a fourth trigger is needed; maybe the positioning model itself needs revision.
-
-**Revisit trigger:** Any of: (1) AE site publishes its 5th-or-later named pattern; (2) ovr.news has a public surface; (3) someone uses "augmented engineering" in writing about Jeroen's work or back at him; (4) quarterly calendar checkpoints above.
-
-**Review by:** 2027-05-18 — long-horizon backstop.
-
-**Domain:** Site strategy, AE positioning, inversion plan
-**Status:** TRIGGERED (2026-12-17): ovr.news is public since its launch on 2026-11-24, which is Revisit trigger 2. The checks of 2026-08-18 and 2026-11-18 were missed. Not fired: the AE site has 4 pattern pages, against 5 needed. Trigger 3 was not checked. Owner, 2026-12-17: not yet, projects stay first. Next check 2027-02-18. The plan file it cites is lost, so the position above is all there is.
+None.
 
 ---
 

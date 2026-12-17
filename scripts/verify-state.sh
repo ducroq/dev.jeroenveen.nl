@@ -13,6 +13,7 @@
 # Writing rules for anything added here, learned the hard way in the sibling
 # repo (see its gotcha log, "verify-command rot", 7 recurrences):
 #   - print evidence, never a bare verdict word; the disposition is the EXIT CODE
+#   - after writing a check, break its input on purpose and confirm it goes red
 #   - a check that passes in silence is indistinguishable from one that never ran
 #   - parse a quantity that MOVES when the thing fails (a pass-count does not)
 #   - read the expected value FROM the claim where you can, rather than
@@ -60,15 +61,15 @@ check_emdash() {
     # New prose only: lines added since this branch left origin/main, plus untracked
     # files. Exempt: headings ("## Date — Title" is the logs' format), the page title
     # suffix ("X — dev.jeroenveen.nl"), "(—)" where the rule names the character, code
-    # spans, and "> " quotes in external-comments.md. Not scanned: archive, posted-linkedin and
-    # external-references, which hold text quoted from outside. src/pages/index.astro is
+    # spans, and "> " quotes in external-comments.md. Not scanned: archive,
+    # which holds text quoted from outside. src/pages/index.astro is
     # not scanned either: card titles there use "Name — Tagline".
     RAN=$((RAN + 1))
     cannot() { printf 'CANNOT VERIFY  em-dashes: %s\n' "$1"; CANNOT=$((CANNOT + 1)); rm -f "${t:-}" "${t:-}.u"; }
     t=$(mktemp) || { t=; cannot 'mktemp failed'; return; }
     base=$(git merge-base origin/main HEAD 2>/dev/null) || { cannot 'git, or its origin/main, is not available'; return; }
     set -- '*.md' 'src/pages/writing/*.astro' 'src/data/writing.ts' \
-           ':!memory/archive' ':!memory/posted-linkedin' ':!memory/external-references.md'
+           ':!memory/archive'
     git -c core.quotePath=false diff -U0 --no-color --no-ext-diff "$base" -- "$@" >"$t" 2>/dev/null \
         || { cannot 'git diff failed'; return; }
     git -c core.quotePath=false ls-files --others --exclude-standard -- "$@" >"$t.u" 2>/dev/null \

@@ -10,7 +10,14 @@ Last audit: 2026-12-17 (defects)
 
 ## Next session
 
-No open work. The owner is not sure about writing articles like these now (2026-12-17): do not propose or draft one unless asked.
+**"continue" means: the vmodel.eu LinkedIn launch**, agreed 2026-12-17, to post in the second week of January 2027.
+1. Draft `drafts/linkedin-post-vmodel-unpublished.md` <!-- placeholder --> for students and teachers. Lead with something to keep: how to write a testable requirement (a weak one, the fixed one, the fill-in template at https://vmodel.eu/spec-template.md). The tool comes second. A university or school email works directly; anyone else asks for access through the contact form and the owner adds them by hand. Model: `memory/archive/dsp-workshop-launch-post.md`. Read `~/repos/voice/house.md` first.
+2. Ask the owner for the name before anything is shared (vmodel.eu issue #122): LinkedIn caches the preview image by URL. The image (`site/og-image.png` there) was added 2026-12-17.
+3. When posting, add a bet on the reception to `memory/hypothesis-log.md`.
+
+Do not claim score accuracy: the reference grades are not from teachers (vmodel.eu issue #162). Work on the tool itself goes in `~/repos/veen-systems/vmodel.eu`, which has its own handoff.
+
+Articles: the owner is not sure about writing these now. Do not propose or draft one unless asked.
 
 Parked, for if that changes:
 - `drafts/grounding-is-not-ground-truth.md`: full draft, not read by the owner. What is open stands in its verification record.
@@ -32,6 +39,7 @@ Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares ag
 ## Active Decisions
 
 - **Large read surface means prune, thin, mechanize, retire** (owner, 2026-12-17). Every session close makes the files read at session start smaller, or at least not larger.
+- **Projects stay first on the homepage, not AE** (owner, 2026-12-17: not yet). Ask again 2027-02-18.
 - **Drip-feed publishing**: one project or article at a time; each LinkedIn post points to one thing.
 - **Write for the audience you know, do not forecast reach from it.** The DSP launch reached 65,264 people, mostly outside the following, and was saved more than liked. For a new piece, ask first whether someone would save it. Numbers: `memory/external-comments.md`, 2026-08-27.
 - **Institution names differ by repo, on purpose** (owner, 2026-08-29). The dsp-workshop site names none; this site names the employer as career history. Do not reconcile them.

@@ -1,6 +1,6 @@
 # External Comments Log: archive
 
-Entries before 2026-06-02, moved unchanged from `memory/external-comments.md` on 2026-12-17. The 2026-05-04 reply marked DRAFT was never logged as posted; treat it as lapsed.
+Entries before 2026-08-27, moved unchanged from `memory/external-comments.md` on 2026-12-17. The 2026-05-04 reply marked DRAFT was never logged as posted; treat it as lapsed.
 
 ## 2026-04-29 — Reply to Witek ten Hove on spec-driven assessment
 
@@ -41,7 +41,7 @@ Entries before 2026-06-02, moved unchanged from `memory/external-comments.md` on
 
 The auto-card under the hook links to the Pulse article ("A small GDPR-safe chatbot"). No additional hashtags or closing prompt. At first fetch (2026-05-10): 29 reactions, 2 comments (Rudie Van Den Heuvel, Casper T.).
 
-**Full Pulse article body:** captured at `memory/posted-linkedin/ese-bot-eu-sovereign-rag.md` (supplied by Jeroen 2026-05-11 from the live Pulse URL).
+**Full Pulse article body:** captured at `memory/archive/posted-linkedin/ese-bot-eu-sovereign-rag.md` (supplied by Jeroen 2026-05-11 from the live Pulse URL).
 
 **Notes:**
 - Logged retroactively (URLs supplied 2026-05-10, full bodies supplied 2026-05-11). Strategy notes from publish-time were not captured.
@@ -302,8 +302,88 @@ Substantive, additive sharpening. Restated experience as a pattern library for s
 - *"A calibration check against a known sample, the way you do not change a measurement instrument without re-checking it against a reference standard."*: the metrology analogy for calibration gates. Travels well to anyone with a hardware / measurement background.
 - *"Not a methodology, not a generalisable claim, not a paper. One decision, and the second decision that makes the first one honest."*: modesty register for an evidence-from-own-work piece. Reusable closing structure when the piece is concrete-case-only, not generalisation.
 
-**Full text of both posted surfaces:** captured at `memory/posted-linkedin/the-model-is-not-the-grader.md`.
+**Full text of both posted surfaces:** captured at `memory/archive/posted-linkedin/the-model-is-not-the-grader.md`.
 
 **Natural experiment: card-only → URL + card (edited same day as publish):** Initial short-post publish rendered the Pulse article as auto-card only; the explicit URL was not in the body text. Edited later 2026-05-21 to add the URL on its own line above the hashtags, in addition to the card. Worth watching whether this lifts CTR-to-Pulse vs. the card-only baselines on `the-work-is-splitting` and `senior-developers-trust-ai-less`. Caveats: (a) edit happened mid-data-collection, so before/after analytics aren't separable in LinkedIn's export; (b) editing a post can itself affect algorithmic distribution; (c) N=1. Treat as suggestive, not conclusive. If CTR comes in well above the typographic-cover baselines (work-splitting 1.4%, senior-trust 0.9%), the diagram-as-cover variant *and* the URL+card combination are both candidate explanations, and we can't isolate them from this single data point.
 
 ---
+
+---
+
+## 2026-06-02 — Publish: "Verification is a workflow problem, not a model problem" (V&V arc, interleaved evidence-from-own-work)
+
+**Surfaces shipped (both live):**
+- Short LinkedIn post (link share): https://www.linkedin.com/posts/jeroen-veen-3244444_ai-productionai-augmentedengineering-activity-7467455776672972800--QlF
+- LinkedIn Pulse (long-form): https://www.linkedin.com/pulse/verification-workflow-problem-model-jeroen-veen-6nrie/
+- Canonical home: https://dev.jeroenveen.nl/writing/verification-is-a-workflow-problem/
+
+**Strategy choices (worth re-examining after data comes in):**
+- **Both surfaces** (Pulse + short feed post). Default for the V&V arc continuation; matches `the-work-is-splitting`, `senior-developers-trust-ai-less`, `the-model-is-not-the-grader`.
+- **Frame-traveling design:** "verification lives in the workflow, not the model" is intentionally adoptable as a frame. Per `project_linkedin_post_reception_patterns.md`, frame-adoptable framings earn saves and reposts (the `the-work-is-splitting` signal); travel observations do not.
+- **Hashtag set:** `#AI #ProductionAI #AugmentedEngineering`, same as `the-model-is-not-the-grader`, sibling shipped-system register.
+- **Hook (short post):** frame-claim hook ("The verifier has to be outside.") as the first line, then the €5k case as supporting evidence. The frame-claim-first pattern landed the saves on work-splitting; concrete-case-first is the natural alternative if reception underperforms.
+- **CTA structure:** "Where have you seen verification at the wrong layer catch up with you?" Medium-tight (specific topic, personal-experience question). Calibration test against the over-tight model-not-grader CTA that zeroed out comments at 1,250 impressions. Target ≥1 comment, ideally ≥3.
+- **vmodel.eu non-disclosure:** the article does not name vmodel.eu. The €5k case is a *different* shipped system (personal hardware research, not the production AI). If asked "is this vmodel?", honest answer is no. That one is the system referenced in `the-model-is-not-the-grader`.
+- **Cover image:** typographic (default per `docs/workflows/adding-an-article.md` step 7). Not diagram-as-cover; the article's central object is the workflow argument rather than a single figure.
+
+**Pulse URL note:** LinkedIn assigned slug `verification-workflow-problem-model-jeroen-veen-6nrie`. Dropped "not" from the article title, kept "model". The draft's placeholder URL guess (`verification-workflow-problem-not-model-jeroen-veen`) was wrong; replaced with actual after publish. Worth remembering: LinkedIn's auto-slug is unpredictable in negation handling.
+
+**Reception checkpoint (~5–7 days post-publish, target check date 2026-06-08):**
+- Reach band (narrow/dense vs broad/shallow): expect narrow/dense given the frame-traveling design and #ProductionAI hashtag. Baseline: `the-model-is-not-the-grader` 1,250 impressions / 19 Pulse views.
+- CTR to Pulse: target ≥1.5% (work-splitting baseline 1.4%, the-model-is-not-the-grader 1.52%).
+- Comments: target ≥1, ideally ≥3 (calibration test for the medium-tight CTA vs the over-tight model-not-grader CTA that returned zero).
+- Saves: any save is a frame-adoption signal; pay attention to whether the workflow-vs-model frame travels. Two prior posts have earned saves (`the-work-is-splitting`, `the-model-is-not-the-grader`); frame-claim hook + adoptable framing should be the strongest save-earning combination so far.
+- Reposts: still zero on every post in the four-post baseline. A repost here would be the first signal that an adoptable frame can earn public endorsement, not just private save.
+
+**Full text of both posted surfaces:** captured at `memory/archive/posted-linkedin/verification-is-a-workflow-problem.md`.
+
+---
+
+## 2026-06-08 — Publish: "AI review is plausibility review." (V&V arc, register experiment)
+
+**Surfaces shipped (both live):**
+- Short LinkedIn post (link share, with Pulse auto-card): https://www.linkedin.com/posts/jeroen-veen-3244444_ai-productionai-augmentedengineering-activity-7469630799009574912-3TEj
+- LinkedIn Pulse (long-form): https://www.linkedin.com/pulse/ai-review-measures-plausibility-jeroen-veen-hyrde/
+- Canonical home: https://dev.jeroenveen.nl/writing/ai-review-is-plausibility-review/
+
+**Register experiment — explicit framing:**
+
+This is a deliberate noise-injection / register experiment, not a standard cross-post. The previous four cross-posts have produced a tight cluster of low-engagement outcomes (verification-workflow 628 imp / 0 comments / 1 save; the-model-is-not-the-grader 1,250 / 0 / 1; the-work-is-splitting 1,650 / 1 / 1; senior-developers-trust-ai-less the only broad outlier at 8,521 / 0 / 0). Always sampling the modesty-register neighborhood is producing only one shape of distribution. This post tests whether a louder, more conversational register breaks out.
+
+**Baseline (modesty register):** verification-workflow (2026-06-02), nearest comparable — same V&V arc, same hashtag set, same shipped-system register, frame-claim hook, open-question CTA. 628 imp / 0 comments / 0 reposts / 1 save / CTR 1.9%.
+
+**Variant (this post, louder/conversational register):**
+- **Hook:** concrete stakes-first ("We almost built expensive hardware using flawed math")
+- **First-person:** "we" throughout (vs. "I" in baseline)
+- **Voice/register:** conversational, idiom-rich ("smart-sounding prose," "skimmed past," "spin up," "vibe check")
+- **Frame line:** absent; substituted by closing imperative ("Make it do the work itself")
+- **Closing CTA:** imperative statement, not a question
+- **Format:** single block, no paragraph breaks
+- **Pulse linkage:** auto-card on post (URL not in body but card preserves CTR-to-Pulse measurability)
+- **Pulse title chosen:** "AI review is plausibility review." (frame-claim form) rather than site article's "AI review measures plausibility." (measured form)
+
+**Held constant:** V&V arc, hashtag set (#AI #ProductionAI #AugmentedEngineering), both surfaces shipped, Pulse + auto-card combination.
+
+**Confounds (acknowledged honestly):**
+- The louder register changes multiple levers at once (hook + first-person + voice + closing structure + paragraph format). Cannot isolate which lever produced any effect.
+- Day-of-week differs: verification-workflow shipped Tue 2026-06-02; this shipped Mon 2026-06-08. Algorithmic distribution can vary by day.
+- The hook is genuinely stronger ("we almost built expensive hardware") independent of register. Even if reach lifts, the register may not be the cause.
+
+**Reception checkpoint (~5–7 days post-publish, target check date 2026-06-15):**
+- Reach: ≥1,000 imp signals the noise-injection helped distribution (back to model-not-grader baseline or above). If only matches verification-workflow (~600), the louder register did not break the narrow distribution.
+- CTR to Pulse: target ≥1.5%. Auto-card present, so measurable.
+- Comments: target ≥1. The closing imperative is structurally harder to comment on than an open question, so any comments would be unusual and meaningful.
+- Saves: ≥1. The explicit frame line is gone; saves would have to come from the hook strength rather than from a quotable frame.
+- Reposts: still watching for the first across the cross-post baseline.
+
+**Decision rules after the data comes in:**
+- **Louder register beats baseline on reach AND produces ≥1 comment:** modesty register *was* the binding constraint; the next post tests a calibrated middle register (some loosening of voice, keep the frame line and the question CTA).
+- **Louder register beats baseline on reach but still zero comments:** distribution is hook-driven, not register-driven; engagement is CTA-driven independent of register. Next post: strong hook + question CTA + restored frame line.
+- **Louder register matches baseline (~600 imp, zero comments):** modesty register was not the binding constraint. The arc itself may be the filter. Possible to consider a non-arc topic for the next cross-post, or accept that V&V is a low-engagement-but-credibility-accruing topic.
+- **Louder register underperforms baseline:** register matters in the wrong direction. The modesty register was actually *helping* among the audience that does engage. Return to baseline.
+
+**Notes:**
+- LinkedIn auto-slug was unpredictable again: published Pulse title was "AI review is plausibility review." but the assigned slug used the *measured*-form ("ai-review-measures-plausibility"). Possibly LinkedIn slugged from the initial draft title before publish-time edit. Worth a pattern note: do not rely on slug matching the final title.
+- Pulse cover image (regenerated typographic cover with "plausibility." in amber) was uploaded; matches the article title.
+
+**Full text of both posted surfaces:** captured at `memory/archive/posted-linkedin/ai-review-is-plausibility-review.md`.

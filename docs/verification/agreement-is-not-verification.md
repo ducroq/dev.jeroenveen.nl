@@ -123,7 +123,7 @@
 ## Pre-push gates (writing-guide §9 + adding-an-article step 11)
 
 - [x] **Cross-model review pass** — run 2026-06-13 via **Gemini CLI** (different vendor, no project context), `review-prompt.md` Variant B, voice rules supplied as the filter. **Score 4.6/5, "submission-ready for a personal blog."** Dispositions: applied the one substantive fix ("nobody's actual workload" → "the actual workload", an N=1-scope tightening per writing-guide §7); rejected the voice/scope suggestions (globalize "Dutch investment-deduction", add a bridging sentence, add "allowing for overhead") as either already-handled or against §6. Accepted and woven in (2026-06-13): the "different model family" line now carries the caveat that cross-family models are only partly independent ("models trained on overlapping slices of the same internet can share a blind spot, so two of them agreeing is weaker than it looks"), which also reinforces the essay's thesis. No label/subhead drift to filter (clean cross-vendor pass).
-- [x] **LinkedIn cross-post** — intentionally skipped per author (2026-06-13): site-only, no Pulse/feed cross-post for this article. No `memory/posted-linkedin/` record needed.
+- [x] **LinkedIn cross-post**: intentionally skipped per author (2026-06-13): site-only, no Pulse/feed cross-post for this article. No `memory/archive/posted-linkedin/` record needed.
 - [x] **Verification record present** — this file.
 - [x] **No external URLs in body** — only one internal site link; GitHub-visibility gate N/A.
 - [ ] **Cover image** — `public/social/agreement-is-not-verification.png` not yet generated (`scripts/gen-social-image.py` with headline + slug constants).

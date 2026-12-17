@@ -19,7 +19,7 @@ Not a comprehensive field dictionary. If a term is widely understood and Jeroen 
 
 **As Jeroen uses it:** establishing that a generated artifact actually meets the requirement, against an evidence source independent of the generation process. The independence is the load-bearing part. Reproducing a calculation by hand counts. A second model with a different training distribution counts (sometimes). A test suite written by the same agent that wrote the implementation does not count, because the validator inherits the implementation's assumptions.
 
-**As commonly used (when it differs):** often used interchangeably with "verification" (does the output match its own spec) or "testing" (does it pass a defined suite). Pattern-library posts (the "15 Agent Patterns" foil filed in `memory/external-references.md` is a clean example) frame validation as a *stage in the loop* rather than as an external commitment. That conflation is what WHY post 1 is critiquing.
+**As commonly used (when it differs):** often used interchangeably with "verification" (does the output match its own spec) or "testing" (does it pass a defined suite). Pattern-library posts (the "15 Agent Patterns" foil filed in `memory/archive/external-references.md` is a clean example) frame validation as a *stage in the loop* rather than as an external commitment. That conflation is what WHY post 1 is critiquing.
 
 **Why noted:** central to the WHY arc. Post 1 ("The work is splitting") rests on the production-cheap / validation-not asymmetry. Posts 2 and 3 will keep leaning on it. The Witek and Geert reply threads both turn on the independence requirement.
 
@@ -81,7 +81,7 @@ Not a comprehensive field dictionary. If a term is widely understood and Jeroen 
 
 **Standard definition:** a system where an LLM dynamically directs its own process and tool usage, deciding at runtime what to do next. Anthropic's "Building effective agents" essay draws a line between *agents* (which operate with autonomy and decide their own control flow) and *workflows* (which execute predefined paths even if they call LLMs along the way). [*Verify exact title and date before citing.*]
 
-**Drift to watch for:** in mainstream LinkedIn / course-seller content, "agent" is used loosely for anything involving an LLM call, including pipelines that are clearly workflows. The "15 Agent Patterns" post filed in `memory/external-references.md` mixes both under a single label, which is part of why none of the patterns address verification independence. The adjective form, "agentic," tends to inflate further: vendor copy uses it for almost anything that calls a model.
+**Drift to watch for:** in mainstream LinkedIn / course-seller content, "agent" is used loosely for anything involving an LLM call, including pipelines that are clearly workflows. The "15 Agent Patterns" post filed in `memory/archive/external-references.md` mixes both under a single label, which is part of why none of the patterns address verification independence. The adjective form, "agentic," tends to inflate further: vendor copy uses it for almost anything that calls a model.
 
 **Relevance to AE frame:** the Anthropic distinction is useful when writing against agentic-flavoured material. Reserving "agent" for the genuine autonomy case and using "workflow" or "pipeline" for predefined orchestration preserves a distinction that the marketing register collapses. AE itself is not framed as "agentic engineering," since autonomy is not the load-bearing feature.
 
@@ -105,7 +105,7 @@ Not a comprehensive field dictionary. If a term is widely understood and Jeroen 
 
 **Relevance to AE frame:** the cleanest single foil for the validation-independence argument. The patterns look like validation but are not, unless the evaluator is grounded outside the actor's distribution. The 15-pattern post shows this failure mode at scale across multiple tier-3 patterns.
 
-**Where it appears:** `memory/external-references.md` (15-pattern foil entry).
+**Where it appears:** `memory/archive/external-references.md` (15-pattern foil entry).
 
 ---
 
@@ -117,7 +117,7 @@ Not a comprehensive field dictionary. If a term is widely understood and Jeroen 
 
 **Relevance to AE frame:** useful term for matching mainstream vocabulary, but the loaded framing is worth noting. Putting a human or human-grounded evidence at the foundation of validation is a different stance from placing them as a checkpoint inside the agent's loop.
 
-**Where it appears:** `memory/external-references.md` (15-pattern foil entry).
+**Where it appears:** `memory/archive/external-references.md` (15-pattern foil entry).
 
 ---
 
