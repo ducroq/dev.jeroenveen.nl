@@ -3,7 +3,7 @@
 **Article**: `src/pages/writing/the-model-is-not-the-grader.astro` (status: shipping 2026-05-19)
 **Article slug**: `the-model-is-not-the-grader`
 **Last verified**: 2026-05-19
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md), adapted for a non-citation-heavy observational piece.
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md), adapted for a non-citation-heavy observational piece.
 
 This piece has no external statistics, no named studies, and no quantitative claims to verify against primary sources. The verifiable surface is the characterisation of field patterns and the own-work disciplines. Confidence tiers map per `docs/writing-guide.md` §7.
 

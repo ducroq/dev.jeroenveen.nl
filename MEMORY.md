@@ -10,13 +10,12 @@ Last audit: 2026-12-17 (defects)
 
 ## Next session
 
-On "continue": ask the owner for 1 and 2; 3 needs no decision.
+On "continue": ask the owner for 1 and 2.
 
 1. **Owner decides: the site's direction.** ovr.news is live, which triggered the 2026-05-18 bet in `memory/hypothesis-log.md`. Does this site move to leading with the AE method?
 2. **Owner picks the next article.**
    - Post 3 of the V&V arc, a methods piece: `drafts/two-reviews-missed-what-reproduction-caught.md` or `drafts/cross-model-review.md`. Both are complete first drafts awaiting review.
    - Separate from the arc: `drafts/claim-verification-is-now-a-product.md`, awaiting a cold re-read. Open item: the survey's fieldwork dates.
-3. **Get `held_out_pipeline.json` <!-- placeholder --> off gpu-server and into the vmodel.eu repo**, whether or not the article below ships. It is the only known copy.
 
 Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares against labels that turned out to be rule-generated, not human (vmodel.eu issue #162). It needs teacher grades; re-running the measurement (E5) will not settle it.
 

@@ -4,7 +4,7 @@
 **Live URL**: https://dev.jeroenveen.nl/writing/senior-developers-trust-ai-less/
 **Article slug**: `senior-developers-trust-ai-less`
 **Last verified**: 2026-05-10
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md).
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md).
 **Ground truth**: HAN Digital Engineers research project (`OneDrive - HAN/Research/Digital engineers/propositions/CLAIM-REGISTRY.md`, v0.15, 258 claims, 82% verified). Primary-source extractions in `OneDrive - HAN/Research/Digital engineers/sources/`.
 
 This record is the audit trail for every load-bearing statistic in the article. It exists so that any reader who asks *"where does that number come from?"* can be pointed at a specific source, with verification status, sample size, and the confidence tier under which the article uses the claim.

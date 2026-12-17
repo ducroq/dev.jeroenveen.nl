@@ -27,7 +27,7 @@ vmodel.eu issue #162 (2026-12-10) found that the 64 held-out scores are generate
 | 6 | Passive voice 58–88% at every quality level | not in repo | **UNVERIFIABLE HERE** |
 | 7 | EARS non-conforming 75–100% trigger rate | not in repo | **UNVERIFIABLE HERE** |
 | 8 | Pre-tuning 27.7 findings/report | not in repo | **UNVERIFIABLE HERE** |
-| 9 | ±1 adjustment hurt at every threshold (0/3, 3/15, 5/17); 96% within-1 | `held_out_pipeline.json` — **on gpu-server only** | **UNVERIFIABLE HERE — and it is the article's spine** |
+| 9 | ±1 adjustment hurt at every threshold (0/3, 3/15, 5/17); 96% within-1 | `held_out_pipeline.json`, in the vmodel.eu repo since 2026-12-17 | **NUMBERS VERIFIED, but the labels are rule-generated: do not use as evidence of quality** |
 
 ---
 
@@ -116,6 +116,12 @@ Intermediate: passive voice fired on 58–88% of reports at every quality level;
 
 ## Claim 9 — the ±1 adjustment failure (THE SPINE)
 
+**Update 2026-12-17, replaces the tier and routes below.** The file is now in the vmodel.eu repo at `calibration/results/held_out_pipeline.json`, identical to the gpu-server copy apart from a final newline. Recomputed from it:
+
+- Helped / hurt is 0 / 3, 3 / 15 and 5 / 17 at `max_serious` 0, 1 and 2, as the intermediate says. Each count includes the same 2 lowered scores, both of which hurt.
+- Within-1 is 62 of 64 without the adjustment and 59 of 64 with it. 62 of 64 is 96.9%, so write 97% or the raw counts, not 96%.
+- The `gt` labels it compares against are rule-generated, not human (vmodel.eu issue #162). The numbers are traced; the claim that the adjustment made scores worse still needs teacher grades.
+
 Intermediate: adjustment hurt at every threshold — `max_serious=0`: 0 helped / 3 hurt; `=1`: 3 / 15; `=2`: 5 / 17; within-1 falling 96% → 92%. Root cause: few findings does not mean good work.
 
 Primary named by the intermediate itself: `calibration/results/held_out_pipeline.json`, **"on gpu-server"**.
@@ -147,6 +153,6 @@ Searched the working tree: no `held_out_pipeline*` anywhere. The generating scri
 
 ## Verdict
 
-**Not ready to draft prose.** The supporting material (claims 1–4) is verified and stronger than the intermediate suggested. The spine (claim 9) is untraced, and three of the four detector-rate claims cannot be checked here.
+**Not ready to draft prose.** The supporting material (claims 1–4) is verified and stronger than the intermediate suggested. The spine (claim 9) is traced since 2026-12-17, but rests on rule-generated labels and needs teacher grades. Claims 6 to 8 cannot be checked here.
 
-Recommended order: retrieve `held_out_pipeline.json` from gpu-server and commit it; drop or restate claim 5; decide whether paragraph 6 gets its pre-tuning numbers or gets rewritten around the verified ones. Then draft.
+Recommended order: get teacher grades for claim 9; drop or restate claim 5; decide whether paragraph 6 gets its pre-tuning numbers or gets rewritten around the verified ones. Then draft.

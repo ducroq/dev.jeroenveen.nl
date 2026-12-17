@@ -3,7 +3,7 @@
 **Article**: `src/pages/writing/agreement-is-not-verification.astro` (status: drafted to page 2026-06-13; not yet pushed; pending cross-model review pass + cover image)
 **Article slug**: `agreement-is-not-verification`
 **Last verified**: 2026-06-13 (pass 1, with source artefact)
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md), adapted for an own-work piece (N=1 personal practice + one external market claim). Confidence tiers map to article language per `docs/writing-guide.md` §7.
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md), adapted for an own-work piece (N=1 personal practice + one external market claim). Confidence tiers map to article language per `docs/writing-guide.md` §7.
 
 **Source artefact.** The article narrates a real research session whose full registry, plan, and reconciliation live at `C:/local_dev/new_hardware/`. Key files:
 

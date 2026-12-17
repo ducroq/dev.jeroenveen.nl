@@ -4,7 +4,7 @@
 **Article slug**: `the-work-is-splitting`
 **LinkedIn surfaces**: short post, Pulse article, canonical home — see `memory/external-comments.md` 2026-05-01 entry
 **Last verified (retroactive)**: 2026-05-10
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md).
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md).
 **Ground truth**: HAN Digital Engineers research project (`OneDrive - HAN/Research/Digital engineers/propositions/CLAIM-REGISTRY.md`, v0.15, 258 claims, 82% verified). Primary-source extractions in `OneDrive - HAN/Research/Digital engineers/sources/`.
 
 This record is a **retroactive verification** — the article shipped before this verification framework was set up. The goal here is to confirm the article's load-bearing claims survive the same checklist applied to draft articles, and to flag any open issues that should be corrected if the article is revised.

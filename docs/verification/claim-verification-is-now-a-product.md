@@ -3,7 +3,7 @@
 **Article**: `drafts/claim-verification-is-now-a-product.md` (status: **draft, not yet published**)
 **Article slug**: `claim-verification-is-now-a-product`
 **Last verified**: 2026-06-12
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4-6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md).
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4-6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md).
 **Ground truth**: Direct WebFetch of Elsevier primary pages (2026-06-12, this session) + agent-ready-papers internal logs (`CHANGELOG.md` v2.2.4 candidate, `audits/dsp-workshop-pilot/`). The agent-ready-papers literature entry L48 (`literature/sources/elsevier-researcher-future-2025.md`, same date) records the same survey verification; this record re-states it independently rather than citing the registry as authority, per writing-guide Section 7 ("trace each number to primary source, not to a downstream registry that says it's already verified").
 
 ---

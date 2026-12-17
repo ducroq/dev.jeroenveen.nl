@@ -3,7 +3,7 @@
 **Article:** `drafts/ai-review-is-plausibility-review.md` (status: DRAFT awaiting promotion to `src/pages/writing/ai-review-is-plausibility-review.astro`)
 **Article slug:** `ai-review-is-plausibility-review`
 **Last verified:** 2026-06-05 (pass 1, pre-publish)
-**Method:** Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md), calibrated to blog-scale per `feedback_polish_loop_calibration.md`. This is the moderate-formality version: every load-bearing statistic, named tool, and coined attribution gets a primary-source trace, but the record skips the elaborate build-history and source-artefact-survey of the maximal version (`verification-is-a-workflow-problem.md`).
+**Method:** Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md), calibrated to blog-scale per `feedback_polish_loop_calibration.md`. This is the moderate-formality version: every load-bearing statistic, named tool, and coined attribution gets a primary-source trace, but the record skips the elaborate build-history and source-artefact-survey of the maximal version (`verification-is-a-workflow-problem.md`).
 
 **Source artefacts.** The empirical case in the article (68-equation document, two assessment passes returning zero errors, one reproduction pass returning three) is the driven-pendulum retrofit. Primary sources:
 

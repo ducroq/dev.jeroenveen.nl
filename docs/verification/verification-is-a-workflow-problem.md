@@ -3,7 +3,7 @@
 **Article**: `src/pages/writing/verification-is-a-workflow-problem.astro` (status: published 2026-06-01; LinkedIn cross-post 2026-06-02)
 **Article slug**: `verification-is-a-workflow-problem`
 **Last verified**: 2026-06-02 (pass 2, with source artefact)
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md), adapted for a mixed-surface piece (own-work observation + framework characterisation + intentionally anonymised numeric claims).
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4 to 6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md), adapted for a mixed-surface piece (own-work observation + framework characterisation + intentionally anonymised numeric claims).
 
 **Build history.**
 

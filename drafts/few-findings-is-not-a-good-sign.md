@@ -107,8 +107,8 @@ Primaries named in the calibration record:
 
 | Claim | Primary artifact | Reachable? |
 |---|---|---|
-| ±1 adjustment hurt at every threshold (0/3, 3/15, 5/17) | `calibration/results/held_out_pipeline.json` | on gpu-server, not in repo |
-| 96% within-1 deterministic scorer | same batch run | on gpu-server |
+| ±1 adjustment hurt at every threshold (0/3, 3/15, 5/17) | `calibration/results/held_out_pipeline.json` | in the vmodel.eu repo, numbers verified 2026-12-17; labels are rule-generated |
+| 96% within-1 deterministic scorer | same batch run | same file; 62 of 64, so 97%; not expert scores |
 | Passive voice 58–88%, EARS 75–100%, 27.7 → ~1 findings | `calibration/calibrate_incose.py` output | check repo |
 | Subjective terms 18% vs 0% | same | check repo |
 | Corpus sizes: 122 baseline / 50 annotated / 64 held-out | `dataset/`, extraction records | check repo |

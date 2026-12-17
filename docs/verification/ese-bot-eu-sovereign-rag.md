@@ -4,7 +4,7 @@
 **Article slug**: `ese-bot-eu-sovereign-rag`
 **LinkedIn surfaces**: short post, Pulse article, canonical home — see `memory/external-comments.md` 2026-04-21 entry
 **Last verified (retroactive)**: 2026-05-10
-**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](file:///C:/local_dev/agent-ready-papers/templates/anti-hallucination.md).
+**Method**: Anti-hallucination checklist (Step 0 + Steps 4–6) per [agent-ready-papers framework](https://github.com/ducroq/agent-ready-papers/blob/master/templates/anti-hallucination.md).
 **Ground truth**: For European-AI claims, primary-source verification via WebFetch on each project's canonical page. The HAN Digital Engineers research project's CLAIM-REGISTRY does not cover European AI alternatives (different research focus), so registry chain not applicable here.
 
 This record is a **retroactive verification**. The article is published. The goal is to confirm load-bearing factual claims survive the same checklist applied to draft articles, and flag any open issues for future revision.
