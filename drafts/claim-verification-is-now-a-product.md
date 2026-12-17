@@ -1,5 +1,7 @@
 # Claim verification is now a product. For reading, not writing.
 
+> **Parked by the owner, 2026-12-17:** dated. Fieldwork was August to September 2025. LeapSpace now lists a Writing Coach, which touches the main contrast: check what it does. Name the writing-side tools that exist, and give the 39% unreliable beside the 22%.
+
 > **Status:** Drafted 2026-06-12. Awaiting overnight cold re-read (workflow step 2). Verification record drafted alongside at `docs/verification/claim-verification-is-now-a-product.md`; one outstanding item there (report PDF fieldwork dates) before publish.
 > **Slug:** `claim-verification-is-now-a-product` (sentence-form, mirrors title, per V&V arc pattern)
 > **Arc context:** Extends the V&V arc sideways from engineering into research writing. Picks up the trust frame the arc has been circling (see `drafts/trust-the-missing-word-vv-arc.md`): this piece names trust explicitly with survey data behind it, the same move as `senior-developers-trust-ai-less`. Borrows one paragraph of the grounding-chain critique without burning `drafts/grounding-is-not-ground-truth.md`, which keeps its deeper Lakoff/Johnson layer for its own piece.

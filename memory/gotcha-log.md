@@ -76,3 +76,4 @@
 | 2026-12-17 | A new line of prose contains an em-dash | `scripts/verify-state.sh` emdash | live | 0 |
 | 2026-12-17 | The docs name a host that does not serve the site | `scripts/verify-state.sh` hosting | live | 0 |
 | 2026-12-17 | A workflow doc names a file that does not exist | `scripts/verify-state.sh` dead_refs | live | 0 |
+| 2026-12-17 | What a session reads grows back after each cleanup | `scripts/verify-state.sh` read_surface | live | 0 |

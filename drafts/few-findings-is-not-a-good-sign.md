@@ -1,5 +1,7 @@
 # Few findings is not a good sign.
 
+> **Parked by the owner, 2026-12-17:** blocked. The main claim compares against labels that turned out to be rule-generated, not human (vmodel.eu issue #162). It needs teacher grades; re-running the measurement (E5) will not settle it.
+
 *Working subtitle:* An AI reviewer that returns little to say is read as evidence the work was good. In a production requirements reviewer, that reading was wrong often enough to be measured: reports with few model findings were frequently the ones the model could not get purchase on. Silence from a reviewer is ambiguous, and nothing in the output distinguishes the two cases.
 
 *Working slug:* `few-findings-is-not-a-good-sign` (alternatives below)

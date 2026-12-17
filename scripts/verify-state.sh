@@ -183,7 +183,22 @@ check_dead_refs() {
     fi
 }
 
-ALL="projects visible_projects articles emdash gotcha_entries hypotheses_open dead_refs hosting build"
+check_read_surface() {
+    # What a session reads must not grow back. Over budget: prune or archive, do not raise it.
+    # Measured 2026-12-17: memory 14.8k, start 13.9k characters, handoff 1.9k bytes.
+    RAN=$((RAN + 1))
+    mem=$(find memory -name '*.md' ! -path '*/archive/*' -exec cat {} + | wc -m | tr -d ' ')
+    start=$(cat CLAUDE.md MEMORY.md | wc -m | tr -d ' ')
+    hand=$(sed -n '/^## Next session/,/^## Current State/p' MEMORY.md | wc -c | tr -d ' ')
+    line="memory = $mem of 18000, CLAUDE.md + MEMORY.md = $start of 15000 characters, handoff = $hand of 2500 bytes"
+    if [ "$mem" -gt 0 ] && [ "$hand" -gt 0 ] && [ "$mem" -le 18000 ] && [ "$start" -le 15000 ] && [ "$hand" -le 2500 ]; then
+        printf 'PASS  read surface: %s\n' "$line"; PASSED=$((PASSED + 1))
+    else
+        printf 'FAIL  read surface: %s\n' "$line"; FAILED=$((FAILED + 1))
+    fi
+}
+
+ALL="projects visible_projects articles emdash gotcha_entries hypotheses_open dead_refs read_surface hosting build"
 for c in ${*:-$ALL}; do
     case " $ALL " in *" $c "*) "check_$c" ;;
        *) printf 'FAIL  unknown check: %s\n' "$c"; FAILED=$((FAILED + 1)); RAN=$((RAN + 1)) ;;

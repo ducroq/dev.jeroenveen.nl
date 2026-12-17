@@ -10,21 +10,18 @@ Last audit: 2026-12-17 (defects)
 
 ## Next session
 
-**"continue" means: the vmodel.eu LinkedIn launch**, agreed 2026-12-17, to post in the second week of January 2027.
-1. Draft `drafts/linkedin-post-vmodel-unpublished.md` <!-- placeholder --> for students and teachers. Lead with something to keep: how to write a testable requirement (a weak one, the fixed one, the fill-in template at https://vmodel.eu/spec-template.md). The tool comes second. A university or school email works directly; anyone else asks for access through the contact form and the owner adds them by hand. Model: `memory/archive/dsp-workshop-launch-post.md`. Read `~/repos/voice/house.md` first.
-2. Ask the owner for the name before anything is shared (vmodel.eu issue #122): LinkedIn caches the preview image by URL. The image (`site/og-image.png` there) was added 2026-12-17.
-3. When posting, add a bet on the reception to `memory/hypothesis-log.md`.
+**"continue" means: draft the LinkedIn post for vmodel.eu here**, to go out in the second week of January 2027. Only the post: the tool has its own repo and session.
+1. Write `drafts/linkedin-post-vmodel-unpublished.md` <!-- placeholder --> for students and teachers. Lead with something to keep: a weak requirement, the same one made testable, and the template at https://vmodel.eu/spec-template.md. The tool comes second. A university or school email works directly; others ask for access through the contact form. Model: `memory/archive/dsp-workshop-launch-post.md`. Read `~/repos/voice/house.md` first. Do not claim that the scores are accurate: no teacher has checked them.
+2. When it is posted, add a bet on the reception to `memory/hypothesis-log.md`.
 
-Do not claim score accuracy: the reference grades are not from teachers (vmodel.eu issue #162). Work on the tool itself goes in `~/repos/veen-systems/vmodel.eu`, which has its own handoff.
+Must be done in the vmodel.eu session before the post goes out (state 2026-12-17):
+- Commit `d508d4c` is on `master`, CI green, **not deployed**. It adds the link preview image, the template link in rejection emails and the extraction fallback (#151).
+- First finish `calibration/diagnose_extractions.py --split validation --check-regression` on it and on `0591dc8`, and compare. The dev split is clean; validation was stopped halfway.
+- `docs/TN-02` there wrongly says the student reports are gone: they are in `data/anonymized_reports`.
+- Its own handoff does not mention these three points, and issues #130, #151 and #164 are not updated.
+- The owner picks the name before the first share (#122): LinkedIn caches the preview image by URL.
 
-Articles: the owner is not sure about writing these now. Do not propose or draft one unless asked.
-
-Parked, for if that changes:
-- `drafts/grounding-is-not-ground-truth.md`: full draft, not read by the owner. What is open stands in its verification record.
-- `drafts/cross-model-review.md`: rests on one review of one article. Needs a milder title and claims: jurors from different vendors share errors too (EXP-207 in llm-distillery). The planned test (EXP-001 in agent-ready-papers) never ran.
-- `drafts/claim-verification-is-now-a-product.md`: dated. Fieldwork was August to September 2025. LeapSpace now lists a Writing Coach, which touches its main contrast: check what it does. Name the writing-side tools that exist, and give the 39% unreliable beside the 22%.
-
-Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares against labels that turned out to be rule-generated, not human (vmodel.eu issue #162). It needs teacher grades; re-running the measurement (E5) will not settle it.
+Articles: the owner is not sure about writing these now. Do not propose or draft one unless asked. Parked drafts: `grounding-is-not-ground-truth` (complete, not read by the owner), `cross-model-review`, `claim-verification-is-now-a-product`, `few-findings-is-not-a-good-sign` (blocked: needs teacher grades). What is open for each stands at the top of the draft or in its verification record.
 
 ## Current State
 
@@ -40,6 +37,7 @@ Blocked: `drafts/few-findings-is-not-a-good-sign.md`. Its main claim compares ag
 
 - **Large read surface means prune, thin, mechanize, retire** (owner, 2026-12-17). Every session close makes the files read at session start smaller, or at least not larger.
 - **Projects stay first on the homepage, not AE** (owner, 2026-12-17: not yet). Ask again 2027-02-18.
+- **Do not change another repo from a session here** (owner, 2026-12-17, about vmodel.eu). Write down what it needs and leave the work to its own session.
 - **Drip-feed publishing**: one project or article at a time; each LinkedIn post points to one thing.
 - **Write for the audience you know, do not forecast reach from it.** The DSP launch reached 65,264 people, mostly outside the following, and was saved more than liked. For a new piece, ask first whether someone would save it. Numbers: `memory/external-comments.md`, 2026-08-27.
 - **Institution names differ by repo, on purpose** (owner, 2026-08-29). The dsp-workshop site names none; this site names the employer as career history. Do not reconcile them.

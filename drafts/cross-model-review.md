@@ -1,5 +1,7 @@
 # The same model that wrote it cannot catch its own errors.
 
+> **Parked by the owner, 2026-12-17:** rests on one review of one article. Needs a milder title and claims: jurors from different vendors share errors too (EXP-207 in llm-distillery). The planned test (EXP-001 in agent-ready-papers) never ran.
+
 *Status: DRAFT first-pass prose, written 2026-06-01 from earlier seed (2026-05-12). Reception-checkpoint pending on `verification-is-a-workflow-problem` (published 2026-06-01, posts to LinkedIn 2026-06-02) before deciding publish timing. Sibling to that article, which uses the multi-pass review pattern as one of three workflow properties; this piece goes deep on the multi-pass component specifically. Two-axes-of-outside-ness beat added 2026-06-02 after that day's IOU verification against `new_hardware/vv/` surfaced the gap; see also gotcha-log 2026-04-28 (sub-agent sandbox). Trust + context-orchestration frame woven in 2026-06-05 after Jeroen flagged that "escape" undersells what each pass is for; see `memory/feedback_multi_pass_review_frame.md`.*
 
 *Working subtitle:* Notes from a three-pass review.
